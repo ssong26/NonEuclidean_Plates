@@ -1,0 +1,28 @@
+L1 K 4 it2 h=1e-05 s=1.6e-03 strips 4.497e-10 layers 1.538e-06 E/h^1.5=    48.65 E/(K^2.5 h^1.5)=  1.520 layer metric err/(K s)=0.55 mindet 0.033
+L1 K 4 it2 h=1e-06 s=5.0e-04 strips 3.508e-10 layers 4.864e-08 E/h^1.5=    48.99 E/(K^2.5 h^1.5)=  1.531 layer metric err/(K s)=0.55 mindet 0.033
+L1 K 4 it2 h=1e-07 s=1.6e-04 strips 3.529e-10 layers 1.541e-09 E/h^1.5=    59.88 E/(K^2.5 h^1.5)=  1.871 layer metric err/(K s)=0.70 mindet 0.033
+L1 K 4 it2 h=1e-08 s=5.0e-05 strips 3.539e-10 layers 4.943e-11 E/h^1.5=   403.35 E/(K^2.5 h^1.5)= 12.605 layer metric err/(K s)=2.23 mindet 0.033
+L1 K 4 it4 h=1e-05 s=1.6e-03 strips 1.102e-10 layers 1.538e-06 E/h^1.5=    48.64 E/(K^2.5 h^1.5)=  1.520 layer metric err/(K s)=0.55 mindet 0.033
+L1 K 4 it4 h=1e-06 s=5.0e-04 strips 1.147e-12 layers 4.864e-08 E/h^1.5=    48.64 E/(K^2.5 h^1.5)=  1.520 layer metric err/(K s)=0.55 mindet 0.033
+L1 K 4 it4 h=1e-07 s=1.6e-04 strips 1.928e-14 layers 1.538e-09 E/h^1.5=    48.64 E/(K^2.5 h^1.5)=  1.520 layer metric err/(K s)=0.55 mindet 0.033
+L1 K 4 it4 h=1e-08 s=5.0e-05 strips 7.910e-15 layers 4.864e-11 E/h^1.5=    48.64 E/(K^2.5 h^1.5)=  1.520 layer metric err/(K s)=0.55 mindet 0.033
+L1 K 8 it1 h=1e-05 s=1.1e-03 strips 1.908e-09 layers 9.159e-06 E/h^1.5=   289.70 E/(K^2.5 h^1.5)=  1.600 layer metric err/(K s)=0.53 mindet 0.063
+L1 K 8 it1 h=1e-06 s=3.5e-04 strips 1.709e-09 layers 2.898e-07 E/h^1.5=   291.48 E/(K^2.5 h^1.5)=  1.610 layer metric err/(K s)=0.53 mindet 0.063
+L1 K 8 it1 h=1e-07 s=1.1e-04 strips 1.764e-09 layers 9.205e-09 E/h^1.5=   346.85 E/(K^2.5 h^1.5)=  1.916 layer metric err/(K s)=1.13 mindet 0.063
+L1 K 8 it1 h=1e-08 s=3.5e-05 strips 1.782e-09 layers 3.041e-10 E/h^1.5=  2086.37 E/(K^2.5 h^1.5)= 11.526 layer metric err/(K s)=3.56 mindet 0.063
+L1 K 8 it2 h=1e-05 s=1.1e-03 strips 3.852e-10 layers 9.159e-06 E/h^1.5=   289.64 E/(K^2.5 h^1.5)=  1.600 layer metric err/(K s)=0.53 mindet 0.063
+L1 K 8 it2 h=1e-06 s=3.5e-04 strips 4.636e-12 layers 2.896e-07 E/h^1.5=   289.63 E/(K^2.5 h^1.5)=  1.600 layer metric err/(K s)=0.53 mindet 0.063
+L1 K 8 it2 h=1e-07 s=1.1e-04 strips 4.124e-13 layers 9.159e-09 E/h^1.5=   289.64 E/(K^2.5 h^1.5)=  1.600 layer metric err/(K s)=0.53 mindet 0.063
+L1 K 8 it2 h=1e-08 s=3.5e-05 strips 3.724e-13 layers 2.896e-10 E/h^1.5=   290.00 E/(K^2.5 h^1.5)=  1.602 layer metric err/(K s)=0.53 mindet 0.063
+L1 K 8 it4 h=1e-05 s=1.1e-03 strips 3.849e-10 layers 9.159e-06 E/h^1.5=   289.64 E/(K^2.5 h^1.5)=  1.600 layer metric err/(K s)=0.53 mindet 0.063
+L1 K 8 it4 h=1e-06 s=3.5e-04 strips 4.279e-12 layers 2.896e-07 E/h^1.5=   289.63 E/(K^2.5 h^1.5)=  1.600 layer metric err/(K s)=0.53 mindet 0.063
+L1 K 8 it4 h=1e-07 s=1.1e-04 strips 4.415e-14 layers 9.159e-09 E/h^1.5=   289.62 E/(K^2.5 h^1.5)=  1.600 layer metric err/(K s)=0.53 mindet 0.063
+L1 K 8 it4 h=1e-08 s=3.5e-05 strips 4.458e-16 layers 2.896e-10 E/h^1.5=   289.62 E/(K^2.5 h^1.5)=  1.600 layer metric err/(K s)=0.53 mindet 0.063
+L2 K 4 it4 h=1e-05 s=1.6e-03 strips 3.655e-04 layers 2.801e-05 E/h^1.5= 12444.88 E/(K^2.5 h^1.5)=388.903 layer metric err/(K s)=42.48 mindet 0.019
+L2 K 4 it4 h=1e-06 s=5.0e-04 strips 3.761e-04 layers 8.207e-06 E/h^1.5=384286.22 E/(K^2.5 h^1.5)=12008.944 layer metric err/(K s)=134.57 mindet 0.019
+L2 K 4 it4 h=1e-07 s=1.6e-04 strips 3.794e-04 layers 2.577e-06 E/h^1.5=12079826.34 E/(K^2.5 h^1.5)=377494.573 layer metric err/(K s)=425.77 mindet 0.019
+L2 K 4 it4 h=1e-08 s=5.0e-05 strips 3.805e-04 layers 8.145e-07 E/h^1.5=381292804.43 E/(K^2.5 h^1.5)=11915400.138 layer metric err/(K s)=1346.65 mindet 0.019
+L2 K 8 it4 h=1e-05 s=1.1e-03 strips 5.183e-10 layers 1.327e-05 E/h^1.5=   419.58 E/(K^2.5 h^1.5)=  2.318 layer metric err/(K s)=1.01 mindet 0.042
+L2 K 8 it4 h=1e-06 s=3.5e-04 strips 1.560e-11 layers 4.196e-07 E/h^1.5=   419.57 E/(K^2.5 h^1.5)=  2.318 layer metric err/(K s)=1.01 mindet 0.042
+L2 K 8 it4 h=1e-07 s=1.1e-04 strips 1.030e-11 layers 1.327e-08 E/h^1.5=   419.89 E/(K^2.5 h^1.5)=  2.320 layer metric err/(K s)=1.01 mindet 0.042
+L2 K 8 it4 h=1e-08 s=3.5e-05 strips 1.035e-11 layers 4.196e-10 E/h^1.5=   429.98 E/(K^2.5 h^1.5)=  2.375 layer metric err/(K s)=1.01 mindet 0.042

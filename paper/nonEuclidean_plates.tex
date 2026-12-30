@@ -1,0 +1,684 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem}
+\usepackage[utf8]{inputenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\Lt}{\tilde\gamma}
+\newcommand{\pf}{P_\#}
+\newcommand{\cc}{\operatorname{curl}\operatorname{curl}}
+\newcommand{\cof}{\operatorname{cof}}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=2em,itemsep=2pt,topsep=3pt}
+
+\title{Energy scaling of smooth non-Euclidean plates:\\ upper bounds, and a metric without a power law}
+\author{Siyuan Song\\[2pt]
+\small Providence, RI 02906, USA\\
+\small\href{mailto:songsiyuanxjtu@gmail.com}{\texttt{songsiyuanxjtu@gmail.com}}}
+\date{}
+\begin{document}\maketitle
+
+\begin{abstract}
+A thin plate of thickness $h$ whose mid-plane has a prescribed smooth metric $g$ stores elastic energy even without loads. Let $m_h$ be the infimum of this energy per unit thickness. Lewicka and Pakzad proved that $m_h\le Ch^2$ exactly when $g$ has a $W^{2,2}$ isometric immersion into $\R^3$. We study what happens when there is no such immersion. For every smooth metric we show $m_h\le C_\eps h^{3/2-\eps}$. If the plate lies in one geodesic coordinate patch, we show $m_h\le C_\eps h^{2-\eps}$, so that $\log m_h/\log h\to2$ unless $g$ is flat. If $g$ is rotationally symmetric on a disc, then $m_h\le Ch^2\log(1/h)$. For an explicit smooth, positively curved, rotationally symmetric metric with polynomial coefficients we prove $c\,h^2(\log\frac1h)^{p}\le m_h\le C\,h^2\log\frac1h$ with some $p>0$. So $m_h$ is not comparable to any power of $h$. The exponent $p$ is very small and we do not compute it. The exact order for this metric is not decided, and no criterion for the existence of $W^{2,2}$ isometric immersions is given. The deformations in the upper bounds are tightly coiled and intersect themselves.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Thin sheets that grow, swell or shrink unevenly acquire a preferred metric that need not be flat \cite{KES,ESK}. Let $\omega\subset\R^2$ be a bounded Lipschitz domain, $g\in C^\infty(\bar\omega;\R^{2\times2}_{\mathrm{sym},>})$ a Riemannian metric, $G_3=\operatorname{diag}(g,1)$ and $A=\sqrt{G_3}$. The elastic energy per unit thickness of a plate of thickness $h$ with this prestrain, free of loads and boundary conditions, has the infimum
+\begin{equation}\label{mh}
+m_h=m_h(\omega,g)=\inf_{u\in W^{1,2}(\omega\times(-\frac h2,\frac h2);\R^3)}\frac1h\int_{\omega\times(-h/2,h/2)}\dist^2\big(\nabla u\,A^{-1},SO(3)\big)\,dx .
+\end{equation}
+Lewicka and Pakzad \cite{LP} proved that $m_h\le Ch^2$ if and only if $g$ has an isometric immersion into $\R^3$ of class $W^{2,2}$. They also proved that $\liminf m_h/h^2>0$ unless $g$ is flat. This leaves the question how $m_h$ behaves for a smooth $g$ without such an immersion. Is there always a power law $m_h\sim h^\theta$, and which $\theta$ occur? The general upper bound that we know of comes from isometric immersions of class $C^{1,\alpha}$. Cao, Hirsch and Inauen \cite{CHI} construct them for $\alpha<\frac13$, and Lewicka and Li \cite{LL} deduce $m_h\le Ch^{4\alpha/(1+\alpha)}$, that is $m_h\le C_\eps h^{1-\eps}$. They ask for a study of the regime between $h$ and $h^2$.
+
+\subsection{Results}
+\begin{theorem}\label{A}
+Let $\omega$ be a bounded Lipschitz domain and $g$ a smooth metric on $\bar\omega$. For every $\eps>0$ there is $C$ with $m_h\le Ch^{3/2-\eps}$ for $0<h<1$.
+\end{theorem}
+Consider two conditions on $(\omega,g)$.
+\begin{itemize}
+\item[(F)] A neighbourhood of $\bar\omega$ has coordinates $(x,y)$ in which $g=dx^2+\gamma(x,y)^2dy^2$ with $\gamma>0$ smooth.
+\item[(P)] $\bar\omega$ lies in a normal polar neighbourhood of some $p\in\omega$, that is, $g=dr^2+F(r,\theta)^2d\theta^2$ with $F>0$ for $r>0$.
+\end{itemize}
+Every point has a neighbourhood with (F). Geodesic balls without conjugate or cut points satisfy (P).
+\begin{theorem}\label{B}
+If {\rm(F)} or {\rm(P)} holds, then for every $\eps>0$ there is $C$ with $m_h\le Ch^{2-\eps}$ for $0<h<1$. If moreover $g=dr^2+F(r)^2d\theta^2$ is rotationally symmetric on a disc, then $m_h\le Ch^2\log\frac1h$ for $0<h<\frac12$.
+\end{theorem}
+\begin{corollary}\label{Bcor}
+{\rm(a)} If {\rm(F)} or {\rm(P)} holds and $g$ is not flat, then $\log m_h/\log h\to2$ as $h\to0$. If in addition $g$ has no $W^{2,2}$ isometric immersion into $\R^3$, then $m_h$ is not comparable to any power of $h$.
+{\rm(b)} If a smooth $g$ on a Lipschitz domain has no $W^{2,2}$ isometric immersion and $m_h\sim h^\theta$, then $\frac32\le\theta<2$.
+\end{corollary}
+\begin{proof}
+(a) By \cite{LP}, $m_h\ge ch^2$ if $g$ is not flat. With Theorem \ref{B} the limit is $2$, so only $\theta=2$ is possible. This is excluded by \cite{LP} if there is no $W^{2,2}$ immersion. (b) follows in the same way from Theorem \ref{A}.
+\end{proof}
+So a power law fails for every metric with (F) or (P) that has no $W^{2,2}$ immersion. We study one such metric in detail. Let
+\begin{equation}\label{gstar}
+g_*=dr^2+F_*(r)^2d\theta^2,\qquad F_*(r)=\tfrac17\,r(1-r^2)(7-3r^2),\qquad D_s=\{r<1-s\}.
+\end{equation}
+Since $F_*$ is odd and $F_*'(0)=1$, $g_*$ is smooth on $D_s$. Its Gauss curvature is
+\begin{equation}\label{Kstar}K=-F_*''/F_*=\frac{60}{7-3r^2}\in\big[\tfrac{60}7,15\big].\end{equation}
+\begin{theorem}\label{C}
+There are $s_0>0$ and an absolute constant $p>0$ such that for every $0<s<s_0$ there are $c,C,h_0>0$ with
+\[
+c\,h^2\Big(\log\frac1h\Big)^{p}\le m_h(D_s,g_*)\le C\,h^2\log\frac1h,\qquad0<h<h_0 .
+\]
+In particular $(D_s,g_*)$ has no $W^{2,2}$ isometric immersion into $\R^3$, and $m_h(D_s,g_*)$ is not comparable to any power of $h$.
+\end{theorem}
+Some smallness of $s$ is needed. We have $F_*'=-1$ at $r\approx0.8613$, so for $s\ge0.1388$ the surface of revolution with profile $F_*$ is a smooth isometric immersion of the closed disc $\overline{D_s}$.
+
+The upper bound in Theorem \ref{C} comes from a fixed surface that is exactly isometric and smooth except at one conical point. No fixed surface with finitely many singular points gives a better order:
+\begin{theorem}\label{D}
+There is an absolute $c_0>0$ such that the following holds for all small $s>0$. Let $\Sigma\subset D_s$ be relatively closed and countable, and let $u\in W^{2,2}_{loc}(D_s\setminus\Sigma;\R^3)$ be an isometric immersion of $g_*$. Then there are $x_0\in\Sigma$ and $\rho_0>0$ such that
+\[\int_{B_{2\rho}(x_0)\setminus B_\rho(x_0)}|\II|^2\ge c_0\qquad\text{for all }0<\rho<\rho_0 .\]
+If $\Sigma$ is finite, then $\int_{D_s\setminus\bigcup_{x\in\Sigma}B_h(x)}|\II|^2\ge c\log\frac1h$ for $0<h<h_0(u)$, with an absolute $c>0$.
+\end{theorem}
+Theorem \ref{D} concerns fixed exact immersions. It is not a lower bound for $m_h$.
+
+\subsection{Relation to earlier work}
+\emph{Non-existence.} Smooth, positively curved, rotationally symmetric discs without a $C^2$ isometric immersion are not new. Gromov and Rokhlin \cite[Appendix 3]{GR} give an example, using an inequality of Burago. With the regularity theorem of Hornung and Vel\v ci\'c \cite{HV}, a slightly larger disc of this kind has no $W^{2,2}$ immersion either, so by Theorem \ref{B} and \cite{LP} it also satisfies $h^2\ll m_h\le Ch^2\log\frac1h$. Our proof for $g_*$ uses only that the curvature is positive, the boundary is short, and the total curvature exceeds $4\pi$ (Theorem \ref{nonimm}). Zhang, Moshe and Sharon \cite{ZMS} studied growing discs with positive curvature in experiments and simulations. They found that stress-free smooth shapes are lost once the total curvature exceeds $4\pi$, and suggested that no accessible $W^{2,2}$ immersion exists there. They describe their argument as incomplete and give no scaling law in $h$. Luo and Wang \cite{LuoW} construct a smooth metric, with curvature of changing sign, that has no local $C^2$ isometric immersion near a point. Wei \cite{Wei} classifies isometric immersions of rotational metrics with two conical ends under a condition on boundary traces. Isolated singularities of surfaces of constant positive curvature are studied in \cite{GHM}, and those of elliptic Monge--Amp\`ere equations in \cite{GJM}.
+
+\emph{Coils.} The pseudohelix of Bella and Kohn \cite{BK} is a coil with vanishing membrane energy and energy of order $h^2$. It is a precedent for the coils used here. They exclude it by restricting the class of deformations, and find the law $h^{4/3}$ in that class.
+
+\emph{Other thin sheets.} For a flat sheet confined to a small ball, Conti and Maggi \cite{CM} proved the upper bound $h^{5/3}$, and the exponent was improved to $2-\eps$ in \cite{S47}, with injective deformations. If the radius of the ball is more than half the radius of the sheet, cones covered several times give the upper bound $Ch^2\log\frac1h$ \cite{CD2}. The coil \eqref{rotcoil} is a surface of the same type. So the exponent $2-\eps$ as such is not new for thin sheets. For conical singularities of the reference metric or of the boundary values, energies of order $h^2\log\frac1h$ are known in several settings \cite{MO,BKN,Olb}. Kupferman, Maor and Padilla-Garza \cite{KMP} treat sheets with topological defects. In \cite{KMP2} they prove lower bounds for the bending energy of isometric immersions when curvature is concentrated, with the optimal rate for cones. This is related to Theorem \ref{D}, where the metric is smooth and the singular points belong to the immersion. Conti and Dondl \cite{CD1,CD2} prove the lower bound $ch^2\log\frac1h$ for a disc clamped to a cone and for a confined disc. Their proofs use the boundary values to show that every mollification of the deformation carries Gaussian curvature of order one, and a flat reference metric. In Theorem \ref{C} the boundary is free and the reference metric is smooth and curved, so no such boundary functional is available. We take from them the idea of comparing the curvature at all dyadic scales of mollification; see Lemma \ref{created}.
+
+\emph{Convex or concave.} That a $W^{2,2}$ solution of $\det D^2f\ge c>0$ in the plane is locally convex or locally concave is due to \v Sver\'ak (unpublished); see \cite{LMP,HV}. For weaker regularity see \cite{Pak}. We need a quantitative version (Proposition \ref{Q}). Quasiregular maps have been used for unique continuation in the Monge--Amp\`ere equation for convex solutions \cite{DGT,LW}. Lower bounds for transition layers between incompatible sets of gradients are proved in \cite{BJ}.
+
+We have not found Theorems \ref{A}, \ref{B} and \ref{C}, or the quantitative statement of Theorem \ref{D}, in the literature. The search covered arXiv, OpenAlex and the web; monographs and theses were not searched systematically.
+
+\subsection{Ideas of the proofs}
+\emph{Upper bounds.} We wind the plate into a tight coil around a line, with $K\gg1$ turns. If $g=dx^2+\gamma(x)^2dy^2$, the surface of revolution of profile $\gamma/K$, covered with angle $Ky$, is an exact isometric immersion as soon as $K>\max|\gamma'|$. For general $\gamma(x,y)$ the coil can be corrected to any order in $1/K$. The bending energy is $CK^2$, which costs only $h^{-\eps}$. In isothermal coordinates of a general metric, the slope of the axial coordinate cannot have one sign. We then fold the coil into a zigzag with $K^2$ creases. The creases are nearly complete folds along curves and cost $h^{3/2}$ per unit length.
+
+\emph{Lower bound.} Suppose that the energy is $Bh^2$ with $B\le(\log\frac1h)^p$. There are $c\log\frac1h$ dyadic scales between two powers of $h$. The curvature that mollification creates is summable over these scales. So at some scale we obtain a smooth surface with bending energy $CB$ whose curvature differs from that of $g_*$ in $L^1$ by at most $\delta=CB/\log\frac1h+h^c$. Except on a small set the second fundamental form is therefore definite, positive or negative. The main step is Proposition \ref{Q}. It says that both signs can be present on areas $\ge\kappa$ only if $C(B/\kappa)^C\ge\delta^{-c}$. For a function $f$ with $\det D^2f=1$ the reason is the following. For $\tau$ greater than the values of $f_x$ at the ends of the line $y=t$, let $w(\tau,t)$ be the length of the set $\{x:f_x(x,t)>\tau\}$. This is the real part of a holomorphic function of $\tau+it$, wherever the convex and the concave parts lie. It vanishes for $\tau>\max f_x(\cdot,t)$, so it must be very small also just below the maximum. Then $f_{xx}$ is very large there, against the energy bound. Since only one sign prevails, the surfaces converge to a locally convex isometric immersion of $\{0\le r<1\}$. The metric $g_*$ closes up at $r=1$ and has total curvature $\frac{15}7\cdot2\pi>4\pi$, and no such immersion exists.
+
+\subsection{Limits}
+\begin{itemize}
+\item For $g_*$ the exact order between $h^2(\log\frac1h)^p$ and $h^2\log\frac1h$ is open. Section \ref{sec:open} explains the obstacles on both sides.
+\item For domains on which neither (F) nor (P) holds we have only Theorem \ref{A}, and do not know whether $\frac32$ can be improved.
+\item We give no criterion for the existence of $W^{2,2}$ isometric immersions.
+\item The deformations in the upper bounds are not injective. The energy \eqref{mh} allows this. The bounds may fail under a non-penetration condition.
+\end{itemize}
+\textbf{Notation.} $C,c$ are positive constants that may change from line to line. $\nabla u^T\nabla u$ and $g$ are compared as matrices. $\II$, $N$, $K$ denote the second fundamental form, unit normal and Gauss curvature of a surface.
+
+\section{Coils in geodesic coordinates: proof of Theorem \ref{B}}\label{sec:coil}
+\subsection{Condition (F)}
+Extend $\gamma$ to a smooth positive function on a rectangle $S=[0,a]\times[-b,b]$ that contains $\bar\omega$. Look for a surface $u=(w,z)$, $w\in\mathbb C\simeq\R^2$, $z\in\R$, with $\Phi=Ky+\varphi$, $K$ large, and
+\begin{equation}\label{ans}
+w_y=\Lt e^{i\Phi},\quad w_x=(P+iQ)e^{i\Phi},\quad\Lt=\sqrt{\gamma^2-z_y^2},\quad P=-\frac{z_xz_y}{\Lt},\quad Q=\frac{P_y-\Lt_x}{\Phi_y}.
+\end{equation}
+Then $|u_y|=\gamma$ and $u_x\cdot u_y=0$, and
+\begin{equation}\label{comp}
+\partial_x(\Lt e^{i\Phi})-\partial_y\big((P+iQ)e^{i\Phi}\big)=ie^{i\Phi}\big(\Lt\Phi_x-Q_y-P\Phi_y\big).
+\end{equation}
+So the remaining equations are
+\begin{equation}\label{evF}
+z_x=\sqrt{1-P^2-Q^2},\qquad\varphi_x=(Q_y+P\Phi_y)/\Lt .
+\end{equation}
+This system loses $y$-derivatives. We do not solve it but iterate finitely many times. Start from $z^0=x$, $\varphi^0=0$. Insert $(z^n,\varphi^n)$ in the right side of \eqref{evF} and integrate from $z=\varphi=0$ at $x=0$ to get $(z^{n+1},\varphi^{n+1})$.
+\begin{lemma}\label{itF}
+For all $n,m$ there are $C,K_0$ such that for $K\ge K_0$, in $C^m(S)$,
+\[
+z^n-x=O(K^{-2}),\quad\varphi^n=O(K^{-1}),\quad K^2(z^{n+1}-z^n)=O(K^{-n}),\quad\varphi^{n+1}-\varphi^n=O(K^{-n}).
+\]
+\end{lemma}
+\begin{proof}
+If the first two bounds hold for $n$ and all $m$, then $z^n_y=O(K^{-2})$, $P=O(K^{-2})$, $Q=O(K^{-1})$. So $z^{n+1}_x-1=O(K^{-2})$ and $\varphi_x^{n+1}=O(K^{-1})$. Let $\delta$ denote the difference of consecutive iterates. With a loss of finitely many derivatives, $\delta P\lesssim\delta z$ and $\delta Q\lesssim K^{-1}\delta z+K^{-2}\delta\varphi$. Hence
+\begin{align*}
+\delta z^{\mathrm{new}}&\lesssim K^{-2}\delta P+K^{-1}\delta Q\lesssim K^{-2}\delta z+K^{-3}\delta\varphi,\\
+\delta\varphi^{\mathrm{new}}&\lesssim\delta Q+K\delta P+K^{-1}\delta z+K^{-2}\delta\varphi\lesssim K\delta z+K^{-2}\delta\varphi .
+\end{align*}
+So $e=K^2\delta z+\delta\varphi$ satisfies $e^{\mathrm{new}}\lesssim K^{-1}e$, and its first value is $O(1)$. The loss of derivatives is harmless, since $\gamma$ is smooth and only finitely many steps are made.
+\end{proof}
+Fix $n$, take $(z,\varphi)=(z^n,\varphi^n)$, define $\Lt,P,Q$ by \eqref{ans} and
+\[
+w(x,y)=\int_0^x\big[(P+iQ)e^{i\Phi}\big](x',y)\,dx'+\int_0^y\big[\Lt e^{i\Phi}\big](0,y')\,dy' .
+\]
+Then $w_x$ is as in \eqref{ans}. By \eqref{comp}, $w_y=\Lt e^{i\Phi}-\int_0^xie^{i\Phi}\Lt(\varphi^n_x-\varphi^{n+1}_x)\,dx'$, and the last term is $O(K^{-n})$ with first derivatives $O(K^{1-n})$. Each $y$-derivative of $e^{i\Phi}$ costs a factor $K$. So $u$ is a smooth immersion on $S$ with
+\[
+|\nabla u^T\nabla u-g|\le C_nK^{-n},\qquad|D^2u|\le C_nK .
+\]
+Let $\nu$ be the unit normal, oriented such that $(\nabla u|\nu)$ has positive determinant, and $\mathbf u=u+\zeta\nu$, $|\zeta|<h/2$. Since the distance to $SO(3)$ is a Lipschitz function,
+\begin{equation}\label{KL}
+\dist(\nabla\mathbf u\,A^{-1},SO(3))\le C\big(|\nabla u^T\nabla u-g|+h|D^2u|\big),
+\end{equation}
+so $m_h\le C_n(K^{-2n}+h^2K^2)$. With $K\simeq h^{-\eps/2}$ and $n\ge2/\eps$ this gives $m_h\le Ch^{2-\eps}$ for small $h$. For the other $h$ the bound is trivial.
+
+\subsection{Condition (P)}
+Extend the metric to a smooth metric in polar form on a disc $r\le R$ containing $\bar\omega$. Then $F=ra(r,\theta)$ with $a$ smooth on $[0,R]\times S^1$ and $a=1+O(r^2)$. Use \eqref{ans}--\eqref{evF} with $(x,y,\gamma)$ replaced by $(r,\theta,F)$, and an integer $K$. All iterates are $2\pi$-periodic in $\theta$.
+
+\emph{Regularity at $r=0$.} We claim that $z^n,\varphi^n$ are smooth on $[0,R]\times S^1$, vanish at $r=0$, and that $z^n_r(0,\theta)$ does not depend on $\theta$. If this holds for $n$, then $z^n_\theta$ vanishes to second order in $r$. So $\Lt/r=\sqrt{a^2-(z_\theta/r)^2}$ is smooth and equals $1$ at $r=0$. Hence $P$ is smooth with $P(0,\cdot)=0$, $\Lt_r(0,\cdot)=1$ and $Q(0,\cdot)=-1/K$. So $z_r^{n+1}(0,\cdot)=\sqrt{1-K^{-2}}$. As $Q_\theta+P\Phi_\theta$ vanishes at $r=0$, $\varphi_r^{n+1}=(Q_\theta+P\Phi_\theta)/\Lt$ is smooth. The estimates of Lemma \ref{itF} hold in $C^m([0,R]\times S^1)$, because dividing by $r$ a function that vanishes at $r=0$ costs one more derivative.
+
+\emph{The map.} Put $w(r,\theta)=\int_0^r(P+iQ)e^{i\Phi}dr'$, which is $2\pi$-periodic. By \eqref{comp}, $w_\theta-\Lt e^{i\Phi}$ vanishes at $r=0$ and has $r$-derivative $O(K^{-n}r)$. So in the orthonormal frame $\partial_r,F^{-1}\partial_\theta$ the metric error is $O(K^{-n})$. Also $|\nabla^2u|\le C_nK/r$ and $|u|\le Cr$. At $r=0$ the surface has a conical point, whose tangent cone is covered $K$ times.
+
+\emph{Energy.} Let $\mathbf u=\eta(r/h)(u+\zeta\nu)$ with a cut-off $\eta$ that is $0$ near $0$ and $1$ on $[1,\infty)$. In $r<h$ the gradient is $O(K)$, so this part costs $CK^2h^2$. For $r>h$ the bound \eqref{KL} holds by the triangle inequality, even where $h|\nabla\nu|$ is not small. The bending term is $h^2\int_{r>h}K^2r^{-2}\le CK^2h^2\log\frac1h$. Therefore
+\begin{equation}\label{enP}
+m_h\le C_n\big(K^{-2n}+K^2h^2\log\tfrac1h\big),
+\end{equation}
+and $K\simeq h^{-\eps/3}$, $n\ge3/\eps$ prove the first part of Theorem \ref{B} under (P).
+
+\emph{Rotational symmetry.} If $F=F(r)$, fix an integer $K>\max|F'|$. Then
+\begin{equation}\label{rotcoil}u=\Big(K^{-1}F(r)e^{iK\theta},\int_0^r\sqrt{1-F'^2/K^2}\,dr'\Big)\end{equation}
+is an exact isometric immersion away from $r=0$. The energy estimate applies without the term $K^{-2n}$ and gives $m_h\le Ch^2\log\frac1h$. This proves Theorem \ref{B}, and with $F=F_*$ the upper bound in Theorem \ref{C}. \qed
+
+\section{A folded coil for every smooth metric: proof of Theorem \ref{A}}\label{sec:zig}
+\subsection{Reduction}
+Extend $g$ to a smooth metric on a large disc and use global isothermal coordinates there, chosen to preserve the orientation. Such a change of coordinates multiplies $A$ on the left by a rotation field and on the right by the Jacobian matrix, so the integrand in \eqref{mh} is unchanged, and the volume density is bounded above and below. After scaling we may assume that $\omega\subset S=[0,1]\times[-\frac12,\frac12]$ and $g=\lambda^2(dx^2+dy^2)$ with $\lambda\in C^\infty(S)$ positive. It is enough to construct deformations over $S$.
+
+\subsection{Approximate isometries with creases}
+Let $K$ be a large integer, $\ell=K^{-2}$, and $\sigma(x)=(-1)^j$ on the strip $(j\ell,(j+1)\ell)$. Look for $u=(w,z)$ as in \eqref{ans} with $\gamma$ replaced by $\lambda$:
+\begin{equation}\label{ans2}
+w_y=\tilde\lambda e^{i\Phi},\quad w_x=(P+iQ)e^{i\Phi},\quad\tilde\lambda=\sqrt{\lambda^2-z_y^2},\quad P=-\frac{z_xz_y}{\tilde\lambda},\quad Q=\frac{P_y-\tilde\lambda_x}{\Phi_y},
+\end{equation}
+$\Phi=Ky+\varphi$. Now \eqref{comp} holds with $\tilde\lambda$ in place of $\Lt$, and the exact equations are
+\begin{equation}\label{ev2}
+z_x=\sigma\sqrt{\lambda^2-P^2-Q^2},\qquad\varphi_x=(Q_y+P\Phi_y)/\tilde\lambda .
+\end{equation}
+In $P_y-\tilde\lambda_x$ the terms with $z_{xy}$ cancel:
+\begin{equation}\label{Qform}
+P_y-\tilde\lambda_x=-\frac{z_xz_{yy}}{\tilde\lambda}+\frac{z_xz_y\tilde\lambda_y}{\tilde\lambda^2}-\frac{\lambda\lambda_x}{\tilde\lambda}.
+\end{equation}
+\begin{lemma}\label{it2}
+Start from $z_x^0=\sigma\lambda$, $\varphi^0=0$, and let $(z^{n+1},\varphi^{n+1})$ be obtained by inserting $(z^n,\varphi^n)$ in the right side of \eqref{ev2} and integrating from zero data at $x=0$. For all $n,m$ there are $C,K_0$ such that for $K\ge K_0$ and $k\le m$, uniformly on $S$,
+\[
+|\partial_y^kz^n_x|\le C,\quad|\partial_y^kz^n|\le CK^{-2},\quad|\partial_y^k\varphi^n|+|\partial_y^k\varphi^n_x|\le CK^{-1},
+\]
+\[
+K^2|\partial_y^k(z_x^{n+1}-z_x^n)|+|\partial_y^k(\varphi_x^{n+1}-\varphi_x^n)|\le CK^{-n}.
+\]
+Inside each closed strip $u$ is smooth, with all derivatives of fixed order bounded by $CK^C$.
+\end{lemma}
+\begin{proof}
+\emph{Bounds.} Assume them for $n$ and all $m$. Then $P=O(K^{-2})$, and $Q=O(K^{-1})$ by \eqref{Qform}, with all $y$-derivatives. Hence $z_x^{n+1}=\sigma\lambda+O(K^{-2})$. Since $\sigma$ has mean zero on pairs of strips and $\lambda$ is smooth, $\int_0^x\sigma\,\partial_y^k\lambda=O(\ell)$, so $z^{n+1}=O(K^{-2})$. Also $Q_y+P\Phi_y=O(K^{-1})$, which bounds $\varphi^{n+1}$.
+
+\emph{Differences.} Measure in $C^m_y$, uniformly in $x$, with $\delta z\lesssim\delta z_x$ and a finite loss of $y$-derivatives. By \eqref{ans2} and \eqref{Qform},
+\[
+\delta P\lesssim\delta z+K^{-2}\delta z_x,\qquad\delta Q\lesssim K^{-1}\delta z+K^{-3}\delta z_x+K^{-2}\delta\varphi .
+\]
+Therefore
+\begin{align*}
+\delta z_x^{\mathrm{new}}&\lesssim K^{-2}\delta P+K^{-1}\delta Q\lesssim K^{-2}\delta z+K^{-4}\delta z_x+K^{-3}\delta\varphi,\\
+\delta\varphi_x^{\mathrm{new}}&\lesssim\delta Q+K\delta P+K^{-2}\delta\varphi+K^{-1}\delta z\lesssim K\delta z+K^{-1}\delta z_x+K^{-2}\delta\varphi .
+\end{align*}
+With $e=K^2\delta z_x+K^2\delta z+\delta\varphi$, whose first value is $O(1)$, this gives $e^{\mathrm{new}}\lesssim K^{-1}e$. Inside a strip $\sigma$ is constant, and \eqref{ev2} expresses $x$-derivatives of step $n+1$ through those of step $n$.
+\end{proof}
+Fix $n$, take $z=z^n$, $\varphi=\varphi^n$, and
+\[
+w(x,y)=\int_0^x\big[(P+iQ)e^{i\Phi}\big](x',0)\,dx'+\int_0^y\tilde\lambda e^{i\Phi}(x,y')\,dy' .
+\]
+Then $w_y$ is as in \eqref{ans2}, and $w_x=(P+iQ)e^{i\Phi}+O(K^{-n})$ by \eqref{comp}. So $u$ is Lipschitz, smooth in each closed strip, and
+\begin{equation}\label{met2}
+|u_y|^2=\lambda^2,\qquad u_x\cdot u_y=O(K^{-n}),\qquad|u_x|^2=\lambda^2+O(K^{-n}).
+\end{equation}
+The next lemma says that the powers of $K$ that enter the energy do not grow with $n$.
+\begin{lemma}\label{unif}
+Let $K\ge K_0(n)$. In the strips $|D^2u|\le C_nK$. At a crease $x_0=j\ell$ let $\tau=u_y(x_0,\cdot)$ and $p_\pm=u_x(x_0\pm,\cdot)$. Then $|\partial_y^k\tau|+|\partial_y^kp_\pm|\le C_nK^k$ for $k\le2$.
+\end{lemma}
+\begin{proof}
+By Lemma \ref{it2} the functions $z,\varphi,z_x,\varphi_x$ and their $y$-derivatives are bounded for every $n$. A $y$-derivative of $e^{i\Phi}$ costs one factor $K$. This gives the bounds at the creases and $u_{yy},u_{xy}=O(K)$. For $u_{xx}$ differentiate \eqref{ev2} inside a strip. By \eqref{ans2}, $P_x=O(1)+O(K^{-2})z^n_{xx}$. By \eqref{Qform} the numerator of $Q$ contains no $y$-derivative of $z_x$, so $Q_x=O(K^{-1})+O(K^{-3})z^n_{xx}$, where $\varphi^n$ enters only through $\varphi^n_{xy}=O(K^{-1})$. Hence
+\[
+z_{xx}^{n+1}=O(1)+O(K^{-2})P_x+O(K^{-1})Q_x=O(1)+O(K^{-4})z^n_{xx}.
+\]
+The same holds for the $y$-derivatives, so $z^n_{xx}=O(1)$ for all $n$. Next, $\varphi^{n+1}_{xx}$ is the $x$-derivative of $(Q_y+P\Phi_y)/\tilde\lambda$. It involves $z^n_{xx}$, its $y$-derivatives, $\varphi^n_{xy}$ and $\varphi^n_{xyy}$, but not $\varphi^n_{xx}$. Its largest term is $P_x\Phi_y=O(K)$. Finally the remainder in $w_x$ is $\int_0^yie^{i\Phi}\tilde\lambda(\varphi^n_x-\varphi^{n+1}_x)\,dy'$, whose $x$-derivative is $O(K)$.
+\end{proof}
+
+\subsection{Rounding the creases}
+At a crease $x_0$ the vectors $p_\pm$ have, after a change of size $O(K^{-n})$, length $\lambda$ and lie in the plane $\tau^\perp$. They are within $O(K^{-1})$ of $\pm\sigma_+\lambda e_3$, where $\sigma_+$ is the value of $\sigma$ to the right of $x_0$. The fold is almost complete.
+\begin{lemma}\label{loop}
+There is $c(t;y)$, $t\in[-1,1]$, of class $C^2$, such that $c=tp_+$ near $t=1$, $c=tp_-$ near $t=-1$, and $|c_t|=\lambda+O(K^{-n})$, $c_t\cdot\tau=O(K^{-n})$. Moreover $|\partial_y^kc|+|\partial_y^kc_t|\le C_nK^k$, $k\le2$, and $|c_{tt}|\le C$.
+\end{lemma}
+\begin{proof}
+First let $p_\pm$ be normalised as above, with directions $\theta_-=-\frac\pi2+\alpha$ and $\theta_+=\frac\pi2+\beta$ in $\tau^\perp$, $\alpha,\beta$ small (we take $\sigma_+=1$). We need a function $\vartheta(t)$, constant near the ends with the values $\theta_-$ at $t=-1$ and $\theta_+$ at $t=1$, such that $\int_{-1}^1e^{i\vartheta}dt=e^{i\theta_-}+e^{i\theta_+}$. For $\alpha=\beta=0$ take an odd $\vartheta$ that first decreases below $-\frac\pi2$, then rises through $0$ to a value above $\frac\pi2$, and then returns to $\frac\pi2$. Then $\int\sin\vartheta=0$. Without overshoot $\int\cos\vartheta>0$, with a large enough overshoot it is negative, so for some overshoot it is zero. The curve is a small teardrop. Now perturb $\vartheta$ by $q_1\beta_1+q_2\beta_2$ with $\beta_i$ smooth and compactly supported in an open interval $I$ on which $\vartheta$ is strictly monotone. The derivative of $(\int\cos\vartheta,\int\sin\vartheta)$ in the direction $\beta_i$ is $(-\int\beta_i\sin\vartheta,\int\beta_i\cos\vartheta)$. On $I$ the functions $\sin\vartheta,\cos\vartheta$ are linearly independent, so $\beta_1,\beta_2$ can be chosen such that the $2\times2$ derivative is invertible. The implicit function theorem gives a solution that depends smoothly on small $\alpha,\beta$. Put $c_t=\lambda e^{i\vartheta}$ in $\tau^\perp$. As $\alpha$, $\beta$ and the frame of $\tau^\perp$ depend on $y$ with derivatives $O(K^k)$ by Lemma \ref{unif}, the bounds follow. Returning to the actual $p_\pm$ adds a correction $O(K^{-n})$ to $c$ and $c_t$.
+\end{proof}
+Let $0<\rho<\ell/4$, let $\hat c(t)=tp_\pm$ for $\pm t>0$, and on $|x-x_0|<\rho$ put
+\[
+U(x,y)=u(x,y)+\rho\,\big[c-\hat c\,\big]\Big(\frac{x-x_0}\rho;y\Big),\qquad U=u\ \text{elsewhere}.
+\]
+The bracket vanishes near $|t|=1$. The jump of $u_x$ is removed, so $U$ is $C^1$ and piecewise $C^2$. In the layers $U_x=c_t+O(K\rho)$ and $U_y=\tau+O(K\rho)$, hence for $\rho\le1/K$
+\begin{equation}\label{layer}
+|\nabla U^T\nabla U-g|\le C(K\rho+K^{-n}),\qquad|D^2U|\le C(\rho^{-1}+K+K^2\rho)\le C\rho^{-1}.
+\end{equation}
+
+\subsection{Energy}
+For $K\rho+K^{-n}$ small, $U$ is a $C^1$ immersion with a Lipschitz unit normal, and \eqref{KL} holds for $\mathbf u=U+\zeta\nu$. There are $K^2$ layers of area $\sim\rho$, so
+\[
+m_h\le C_n\Big[K^{-2n}+h^2K^2+K^2\rho\big(K^2\rho^2+h^2\rho^{-2}\big)\Big].
+\]
+With $\rho=(h/K)^{1/2}$ the last term is $2K^{5/2}h^{3/2}$, which dominates $h^2K^2$. So
+\begin{equation}\label{enA}m_h\le C_n\big(K^{-2n}+K^{5/2}h^{3/2}\big).\end{equation}
+Given $0<\eps<\frac56$, choose $K\simeq h^{-2\eps/5}$ and then $n$ with $4n\eps/5\ge\frac32$. For small $h$ we have $K\ge K_0(n)$, and $\rho<\ell/4$ because $h^{1/2}K^{3/2}\to0$. For the other $h$ the bound is trivial, and larger $\eps$ are weaker. This proves Theorem \ref{A}. \qed
+
+\begin{remark}
+Only finitely many derivatives of $g$ are used, depending on $\eps$. All strains tend to zero uniformly, so Theorems \ref{A} and \ref{B} under (F) hold for every density $W\ge0$ that is $C^2$ near $SO(3)$ and vanishes on $SO(3)$.
+\end{remark}
+\begin{remark}
+In \cite{S47} the creases of an origami are replaced repeatedly by bundles of creases, which improves the exponent for flat sheets to $2-\eps$. This cannot be applied directly here. That construction starts from straight creases and flat facets with fold angles different from $\pi$. Our creases have space curvature of order $K$ and are nearly complete folds.
+\end{remark}
+
+\section{A metric without immersion}\label{sec:non}
+Let $g_*,F_*,D_s$ be as in \eqref{gstar}. At $r=1$ the metric closes up in a point $p_*$ with cone angle $2\pi q_*$, $q_*=-F_*'(1)=\frac87$. The total curvature is $2\pi(1+q_*)=\frac{15}7\cdot2\pi>4\pi$. Let $S=\{r<1\}\cup\{p_*\}$, a topological sphere.
+\begin{theorem}\label{nonimm}
+If $s>0$ is sufficiently small, then $(D_s,g_*)$ has no isometric immersion of class $W^{2,2}$ into $\R^3$.
+\end{theorem}
+This also follows from the lower bound in Theorem \ref{C}. We give a direct proof, because it is shorter and because its last steps are used again in Section \ref{sec:end}. It uses only that $g_*$ is smooth with $K>0$ on $S\setminus\{p_*\}$, that $K$ is bounded and $p_*$ is a conical point, and that the total curvature exceeds $4\pi$.
+
+Suppose there are immersions $y_k$ on $D_{s_k}$, $s_k\to0$.
+
+\textbf{Step 0. Setting.} By \cite[Theorem 2.1]{HV}, $y_k$ is smooth inside. Restrict it to the closed disc $D^k=\{r\le1-2s_k\}$, with boundary $\beta_k$ of length $\ell_k\to0$. Translate so that $0\in y_k(\beta_k)$. Since $K>0$, the second fundamental form is definite. Choose the unit normal $N$ such that $\II>0$. For a unit vector $a$ and $f=a\cdot y_k$,
+\begin{equation}\label{hess}\nabla^2f=(a\cdot N)\,\II .\end{equation}
+So every critical point of $f$ is a nondegenerate local minimum ($N=a$) or maximum ($N=-a$). There are no saddles.
+
+\textbf{Step 1. Caps.} Let $q$ be interior, $a=N(q)$, and let $\Omega(t)$ be the component of $\{f<f(q)+t\}$ that contains $q$. For small $t$ it is a disc bounded by a simple closed level curve. As $t$ grows this persists until the closure of $\Omega(t)$ meets $\beta_k$. Indeed, merging with another component would need a saddle, and closing up at a maximum would make $D^k$ a sphere. The level curves are regular, planar, and of nowhere zero curvature, because $\II>0$. Their rotation number stays $1$, so they are simple convex curves. Hence $y_k(\overline{\Omega(t)})$ together with its planar lid is a closed locally convex surface. By van Heijenoort's theorem \cite{vH} it bounds a convex body, and $y_k$ is injective on $\Omega(t)$. Let $d_k(q)$ be the height at which $\beta_k$ is met. Since $\beta_k$ has diameter at most $\ell_k$,
+\begin{equation}\label{depth}
+|d_k(q)+N(q)\cdot y_k(q)|\le\ell_k .
+\end{equation}
+Maxima give caps in the same way.
+
+\textbf{Step 2. No collapse.} Let $q$ be interior and let its maximal cap meet $\beta_k$ at $z$. The plane through $y_k(q)$ and $y_k(z)$ that contains the direction $a$ cuts the convex cap in a curve from the bottom point $y_k(q)$ to the rim point $y_k(z)$. This curve is part of a planar convex curve of diameter at most $\operatorname{diam}y_k(D^k)$. (Apply this to points $z_j\in\Omega(t)$, $z_j\to z$, and pass to the limit.) So
+\[
+\dist_{g_*}(q,\beta_k)\le\pi\operatorname{diam}y_k(D^k).
+\]
+With $q$ the centre, $\operatorname{diam}y_k(D^k)\ge c_1>0$. Let $q_k$ maximise $|y_k|$. Then $|y_k(q_k)|\ge c_1/2$, so for large $k$ the point $q_k$ is interior, at distance at least $c_1/2-\ell_k$ from $\beta_k$. At $q_k$ the normal is parallel to $y_k$, and as $\II>0$ there and $|y_k|$ is maximal, $N=-y_k/|y_k|$. So $d_k(q_k)\ge c_1/2-\ell_k$ by \eqref{depth}.
+
+\textbf{Step 3. Limits.} The $y_k$ are $1$-Lipschitz. Pass to a subsequence with $y_k\to y$ locally uniformly on $S\setminus\{p_*\}$ and $q_k\to q_0\ne p_*$. As $|y_k|\le\ell_k$ on $\beta_k$, $y$ extends continuously by $y(p_*)=0$.
+
+\emph{Claim.} If $x_k\to x\ne p_*$ and $d_k(x_k)\ge d>0$, then near $x$ the map $y$ is a smooth strictly convex isometric immersion, and there $y_k\to y$ with derivatives. Indeed the caps of depth $t<d$ contain the intrinsic balls of radius $t$ about $x_k$, and the corresponding convex bodies converge along subsequences. By Alexandrov's convergence theorem \cite{Al} the limit surface has the metric $g_*$ there. The limit body is not a point or a segment, because the caps contain intrinsic balls of area bounded below and surface area is continuous for convex bodies. It is not planar, because a doubly covered planar set is flat off its edge while $g_*$ has $K>0$. So the limit is a convex surface with a smooth metric of positive curvature. It is smooth and strictly convex by the local form of Pogorelov's regularity theorem \cite{Pog}, with interior estimates for the sequence.
+
+Call $x\ne p_*$ \emph{good} if the conclusion of the claim holds. By \eqref{depth}, $d(x):=-N(x)\cdot y(x)$ is the limit of $d_k$ at good points, so $d\ge0$. Let $x$ be good, $d(x)>0$, $a=N(x)$. Then the maximal caps converge: the component $\Omega_x$ of $\{a\cdot y<0\}$ containing $x$ consists of good points, and $y$ maps it homeomorphically onto $\partial\mathcal C\setminus\Pi$. Here $\Pi=a^\perp$, and $\mathcal C$ is a convex body on one side of $\Pi$ with $0\in\mathcal C\cap\Pi$. Indeed a point of $\Omega_x$ has positive distance from the lid. So a small intrinsic ball about it lies in the same convex caps, at distance $\ge\eta$ from the lids for some $\eta>0$. A path in the closed convex surface that joins two points of a ball of radius $\eta/4$ and touches the lid has length $\ge\frac32\eta$, so near this point the distance of the closed convex surface is that of $g_*$. The argument for the claim therefore applies to this point, although it is not the lowest point of the caps, and it is good. The map is injective. Indeed, let $y(p_1)=y(p_2)$ with $p_1,p_2\in\Omega_x$. The convex bodies of the caps converge to a body with interior. So on their boundaries intrinsic distance is at most $C$ times distance in space, with $C$ independent of $k$, and $y_k(p_1)$, $y_k(p_2)$ are joined there by curves whose length tends to zero. Both points stay at a positive distance from the lids. So for large $k$ these curves do not touch the lids, and their preimages show that the $g_*$-distance of $p_1$ and $p_2$ is zero. It is onto for the following reason. The image $y(\Omega_x)$ is open in $\partial\mathcal C$ by invariance of domain. It is also closed in $\partial\mathcal C\setminus\Pi$: if $x_j\in\Omega_x$ and $y(x_j)\to v$ with $a\cdot v<0$, then $x_j$ stays away from $p_*$, because $y(p_*)=0$, and a limit point $x'$ of $x_j$ satisfies $a\cdot y(x')<0$, so $x'\in\Omega_x$ and $y(x')=v$. Finally $\partial\mathcal C\setminus\Pi$ is connected. By Step 2, $q_0$ is good with $d(q_0)>0$.
+
+\emph{Position of $0$.} If $\mathcal C\cap\Pi$ is two-dimensional, then $0$ is in its relative boundary. Let $L_k$ be the planar lids and $L=\lim L_k\subset\mathcal C\cap\Pi$. The caps meet $\beta_k$ at rim points, so $0$ is a limit of relative boundary points of $L_k$, and $L$ is not a neighbourhood of $0$ in $\Pi$. If $0$ were a relative interior point of $\mathcal C\cap\Pi$, then $(\mathcal C\cap\Pi)\setminus L$ would contain a nonempty relatively open set. Take $v\ne0$ in it, $v=\lim y_k(x_k')$ with $x_k'$ in the caps and $y_k(x'_k)$ at distance bounded below from $L_k$. As $v\ne0$, $x_k'\to x'\ne p_*$ for a subsequence. A fixed intrinsic ball about $x'$ is mapped to $\partial\mathcal C$ away from the lid, with limit metric $g_*$, $K>0$. But near $v$ the limit surface lies in $\Pi$ and is flat, a contradiction.
+
+\textbf{Step 4. Boundary points are good.} Let $a=N(q_0)$, $\Omega=\Omega_{q_0}$, and let $x\in\partial\Omega$ with $y(x)\ne0$. We show that $x$ is good. Put $e=y(x)/|y(x)|\in\Pi$ and $H=\{v:v\cdot e>0\}$. The set $(\partial\mathcal C\setminus\Pi)\cap H$ is connected: in the sphere $\partial\mathcal C$ the closed sets $\mathcal C\cap\Pi$ and $\partial\mathcal C\cap\{v\cdot e\le0\}$ are connected and do not separate, and their intersection is convex and contains $0$, so by Janiszewski's theorem their union does not separate. Choose $q_1\in\Omega$ with $y(q_1)\in H$ and a path in $\Omega$ from $q_0$ to $q_1$. On this path $a\cdot y\le-\eta_1<0$. For small $\tau>0$ the unit vector $a'$ in the direction $a-\tau e$ is $N(q')$ for some $q'\in\Omega$ near $q_0$, since $N$ is a local diffeomorphism. Take $\tau$ so small that $a'\cdot y<0$ on the path and on a short path from $q'$ to $q_0$, and that $d(q')>0$. In $H\cap\{a\cdot v<0\}$ we also have $a'\cdot v<0$. Moreover $a'\cdot y(x)<0$, hence $a'\cdot y<0$ on a ball $\mathcal B$ about $x$. Take $x'\in\Omega\cap\mathcal B$ with $y(x')\in H$ and join $q_1$ to $x'$ inside $\Omega\cap y^{-1}(H)$. Altogether $x$ is joined to $q'$ inside $\{a'\cdot y<0\}$. So $x\in\Omega_{q'}$, and $x$ is good.
+
+\textbf{Step 5. Two caps fill everything.} Let $f=a\cdot y$ and $x\in\partial\Omega$, $y(x)\ne0$. If $\nabla f(x)=0$, then $x$ is a strict local extremum with $f(x)=0$, approached from $\{f<0\}$, so a maximum. Then $\mathcal C$ is strictly convex at $y(x)$ with tangent plane $\Pi$, so $\mathcal C\cap\Pi=\{y(x)\}$, contradicting $0\in\mathcal C$. Thus $\partial\Omega\setminus y^{-1}(0)$ consists of regular points of $f$. At such a point $\partial\mathcal C$ contains a piece of surface transversal to $\Pi$, while $\Pi$ is the only supporting plane at a relative interior point of a two-dimensional face. So $\partial\Omega\setminus y^{-1}(0)$ is mapped to strictly convex arcs of the relative boundary $\partial(\mathcal C\cap\Pi)$. Every relative boundary point $v\ne0$ of $\mathcal C\cap\Pi$ is the image of such an $x$: take a limit of points of $\Omega$; it is not $p_*$, as $y(p_*)=0$. It is the image of only one, because the one-sided neighbourhoods of two preimages would have images in $\partial\mathcal C$ with common interior points, but $y$ is injective on $\Omega$. So either $\mathcal C\cap\Pi=\{0\}$, or $\mathcal C\cap\Pi$ has interior and $\Gamma=\partial\Omega\setminus y^{-1}(0)$ is one open arc, mapped onto $\partial(\mathcal C\cap\Pi)\setminus\{0\}$.
+
+In the second case $f>0$ on the outer side of $\Gamma$. Any $x'\ne p_*$ with $f(x')>0$ lies in an upper cap. Indeed, for large $k$ the component of $\{a\cdot y_k>\frac12f(x')\}$ containing $x'$ stays away from $\beta_k$. So it is a cap about a maximum $z_k$ with $d_k(z_k)\ge\frac12f(x')-\ell_k$, at distance at least $\frac12f(x')-\ell_k$ from $\beta_k$, and Step 3 applies to $z_k$. In the limit $x'$ lies in the cap of $z=\lim z_k$. Indeed, the closures of these components are connected, contain $x'$ and $z_k$, and stay away from $\beta_k$. A Hausdorff limit of them is a connected set that contains $x'$ and $z$ and lies in $\{a\cdot y\ge\frac12f(x')\}$, so $x'$ and $z$ are in the same component of $\{a\cdot y>0\}$. Since $\Gamma$ is connected, one upper cap $\Omega'$ lies along all of $\Gamma$. Step 4 and the first part of Step 5 for $\Omega'$ show that $\partial\Omega'\setminus y^{-1}(0)$ is one arc $\Gamma'$. As $\Gamma$ is open and closed in $\Gamma'$, $\Gamma=\Gamma'$. Put $V=\Omega\cup\Gamma\cup\Omega'$. In the first case put $V=\Omega$. In both cases $V$ is open, $\partial V\subset y^{-1}(0)$, and $y$ maps $V$ homeomorphically onto a sphere $\Sigma_0$ minus the point $0$, where $\Sigma_0$ is a convex surface or consists of two convex caps with a common rim.
+
+We show that $S\setminus V$ is one point. The part of $\Sigma_0$ in the ball $\{|v|<2t\}$ has area $\le Ct^2$, because it lies on at most two convex surfaces. By the coarea formula there is $t'\in(t,2t)$ such that $\{v\in\Sigma_0:|v|=t'\}$ has length $\le Ct$. This compact set separates $0$ from the points of $\Sigma_0$ with $|v|>2t$, so one of its components, $E$, separates $0$ from a fixed point $v_0$ of $\Sigma_0$ (for small $t$). As $y$ is a local isometry on $V$, $E'=y^{-1}(E)\cap V$ is a continuum of length, hence of diameter, at most $Ct$. Since $y(x)\to0$ as $x\in V$ approaches $S\setminus V$, $E'$ separates $S\setminus V$ from the preimage of $v_0$. A continuum of small diameter lies in a small disc of $S$ with connected complement, so all components of $S\setminus E'$ except one lie in this disc. For small $t$ the exceptional one contains the preimage of $v_0$. So $S\setminus V$ has diameter $\le Ct$ for every small $t$. As $V\subset S\setminus\{p_*\}$, we get $V=S\setminus\{p_*\}$.
+
+\textbf{Step 6. Curvature count.} So all points of $S\setminus\{p_*\}$ are good and $y$ is a smooth immersion there with $\II>0$. The argument applies to every $a=\pm N(q)$ with $q\ne p_*$, $d(q)>0$. Points with $d(q)=0$ form a null set, since $\nabla(N\cdot y)=-\II(\nabla\frac{|y|^2}2,\cdot)$ vanishes only where $\nabla|y|^2=0$. At such a point $y$ is parallel to $N$, so if also $N\cdot y=0$ then $y(q)=0$, and such $q$ are isolated in $S\setminus\{p_*\}$. For $a$ outside a null set, $V$ contains at most one point with $N=a$ and at most one with $N=-a$, because a cap contains exactly one critical point of $f$. By the area formula
+\begin{equation}\label{count}
+2\pi(1+q_*)=\int_{S\setminus\{p_*\}}K\,dA=\frac12\int_{S^2}\big(\#N^{-1}(a)+\#N^{-1}(-a)\big)\,da\le4\pi ,
+\end{equation}
+which contradicts $q_*>1$. \qed
+\section{Lower bound I: a smooth surface with small curvature error}\label{sec:low1}
+From now on $L=\log\frac1h$. Theorem \ref{C} is proved by contradiction. If it fails for a given $p$, there are $s_k\to0$, $h_k\to0$ and deformations on $D_{s_k}$ with energy $B_kh_k^2$, where
+\begin{equation}\label{contra}
+1\le B_k\le L_k^{p},\qquad L_k=\log\tfrac1{h_k},\qquad p<1,
+\end{equation}
+and for each $s_k$ we may take $h_k$ as small as we like. (If the energy is smaller than $h_k^2$, put $B_k=1$.) We drop the index $k$. On a compact subset of $\{r<1\}$ the constants $C,c$ below may depend on this subset, but not on $k$.
+\begin{proposition}\label{reg}
+Let $D$ be a fixed disc $\{r<1-\sigma\}$, $\sigma>0$. For large $k$ there is a smooth immersion $W:D\to\R^3$ with metric $G$, normal $N$ and curvature $K_W$, such that $|G-g_*|\to0$ uniformly as $k\to\infty$ and, with an absolute $c_2>0$,
+\[
+\int_D|\II|^2\,dA\le CB,\quad\int_D|K_W\,dA_G-K\,dA_{g_*}|\le\delta,\quad\|DG-Dg_*\|_{L^2(D)}^2\le\delta,\quad\delta:=\frac{CB}L+h^{c_2}.
+\]
+\end{proposition}
+The proof needs an estimate for the curvature created by mollification. An estimate of this type is proved by Conti and Dondl \cite{CD1}. We give a short proof. Let $\phi\ge0$ be a smooth radial mollifier supported in the unit disc of $\R^2$, $\phi_\eps=\eps^{-2}\phi(\cdot/\eps)$ and $P_\eps v=\phi_\eps*v$.
+\begin{lemma}\label{created}
+Let $u\in W^{2,2}(\R^2;\R^3)$ have compact support and let \[V_\eps=P_\eps(Du^TDu)-(DP_\eps u)^T(DP_\eps u).\] Then
+\[
+\sum_{\eps=2^{-j},\,j\in\mathbb Z}\|\cc V_\eps\|_{L^1}\le C\int_{\R^2}|D^2u|^2 .
+\]
+Let $\rho_\eps(x)$ be the $L^2$-mean distance of $Du$ on $B_{\eps}(x)$ to affine maps. Then also $\sum_{\eps=2^{-j}}\eps^{-2}\|\rho_\eps\|_{L^2}^2\le C\int|D^2u|^2$.
+\end{lemma}
+\begin{proof}
+For scalar $v$ we have $\cc(\nabla v\otimes\nabla v)=\partial_{22}(v_1^2)+\partial_{11}(v_2^2)-2\partial_{12}(v_1v_2)=-2\det D^2v$. So $-\cc V_\eps$ is the sum over the components $v=u^l$ of $T_\eps(v,v)$, where
+\[
+T_\eps(v,v')=P_\eps\big(D^2v:\cof D^2v'\big)-D^2P_\eps v:\cof D^2P_\eps v' .
+\]
+Let $v=\sum_iv_i$ be a Littlewood--Paley decomposition, $\hat v_i$ supported in $|\xi|\sim2^i$, and $a_i=\|D^2v_i\|_{L^2}$. We claim, for $\eps=2^{-j}$,
+\begin{equation}\label{LPc}
+\|T_\eps(v_i,v_m)\|_{L^1}\le C\,2^{-|i-j|-|m-j|}a_ia_m .
+\end{equation}
+\emph{Both $i,m\ge j$.} The first term is $P_\eps$ of
+$-[\partial_{22}(\partial_1v_i\partial_1v_m)+\partial_{11}(\partial_2v_i\partial_2v_m)-\partial_{12}(\partial_1v_i\partial_2v_m+\partial_2v_i\partial_1v_m)]$. With both derivatives on $\phi_\eps$ its norm is $\le C\eps^{-2}\|\nabla v_i\|\|\nabla v_m\|\le C2^{2j-i-m}a_ia_m$. For the second use $\|D^2P_\eps v_i\|\le C\eps^{-1}\|\nabla v_i\|\le C2^{j-i}a_i$.
+\emph{Both $i,m<j$.} Write
+\[
+T_\eps(v_i,v_m)(x)=\tfrac12\iint\phi_\eps(x-y)\phi_\eps(x-z)\big(D^2v_i(y)-D^2v_i(z)\big):\cof\big(D^2v_m(y)-D^2v_m(z)\big)dy\,dz .
+\]
+This is bounded in $L^1$ by $C\eps^2\|D^3v_i\|\|D^3v_m\|\le C2^{i+m-2j}a_ia_m$.
+\emph{Mixed, $i<j\le m$.} Write
+\[T_\eps(v_i,v_m)(x)=\int\phi_\eps(x-y)\big(D^2v_i(y)-D^2P_\eps v_i(x)\big):\cof D^2v_m(y)\,dy\]
+and integrate by parts in $y$, using $D^2v_m=D(\nabla v_m)$. The derivative falls on $\phi_\eps$ or on $D^2v_i(y)$. In both cases the result is bounded in $L^1$ by $C\|D^3v_i\|\|\nabla v_m\|\le C2^{i-m}a_ia_m$. This proves \eqref{LPc}. Now
+$\sum_j\big(\sum_i2^{-|i-j|}a_i\big)^2\le C\sum_ia_i^2\le C\int|D^2v|^2$.
+
+For the last statement compare $Du$ on $B_\eps(x)$ with the first order Taylor polynomial at $x$ of $\sum_{i<j}Du_i$. The terms with $i<j$ contribute at most $C\eps^2\|D^3u_i\|\le C\eps2^{i-j}a_i$ to $\|\rho_\eps\|_{L^2}$, and those with $i\ge j$ at most $C\|Du_i\|\le C\eps2^{j-i}a_i$. So $\eps^{-1}\|\rho_\eps\|_{L^2}\le C\sum_i2^{-|i-j|}a_i$, and we sum as before.
+\end{proof}
+\begin{proof}[Proof of Proposition \ref{reg}]
+\emph{(a) Reduction to a surface.} By the geometric rigidity theorem \cite{FJM} in the form of \cite[Lemma 4.1]{LP}, there is a matrix field $R$ with $\frac1h\int|\nabla u-R|^2\le CBh^2$ and $\int|DR|^2\le CB$. We apply this on a fixed disc that contains $\overline D$, so the constants are fixed. Averaging in thickness and mollifying at scale $h$ we get a map $u$ on a neighbourhood of $\overline D$ with
+\[\int|D^2u|^2\le CB,\qquad\big\|\dist(Du\,g_*^{-1/2},O(2,3))\big\|_{L^2}\le Ch\sqrt B,\]
+where $O(2,3)$ is the set of linear isometries $\R^2\to\R^3$. After subtraction of a constant and multiplication by a cut-off function that is $1$ near $\overline D$ we may apply Lemma \ref{created}.
+
+\emph{(b) Choice of a scale.} Let $\eps\in[h^{1/4},h^{1/8}]$ be dyadic and $U=P_\eps u$. Near $\overline D$
+\begin{equation}\label{metU}
+DU^TDU=g_*+(P_\eps g_*-g_*)+P_\eps(Du^TDu-g_*)-V_\eps .
+\end{equation}
+The second term is $O(\eps^2)$ with its derivatives. Since $\|Du^TDu-g_*\|_{L^1}\le Ch\sqrt B$, the third term is $\le C\eps^{-2}h\sqrt B$ in $L^\infty$, and so are the $L^1$ norms of its first and second derivatives and the $L^2$ norm of its first derivative. As $\eps\ge h^{1/4}$, all of this is at most $h^{c}$. For $V=V_\eps$ write
+\[V_\eps(x)=\tfrac12\iint\phi_\eps(x-y)\phi_\eps(x-z)(Du(y)-Du(z))^T(Du(y)-Du(z))\,dy\,dz .\]
+If $Du$ is affine, this is constant in $x$. The $L^2$-means of $Du$ on discs of radius $\eps\ge h^{1/4}$ are bounded. So splitting $Du$ into its best affine approximation and the rest gives $|DV_\eps|\le C\eps^{-1}\rho_{2\eps}$. By Lemma \ref{created}, $\sum_\eps(\|\cc V_\eps\|_{L^1}+\|DV_\eps\|_{L^2}^2)\le CB$. There are at least $cL$ scales, so for some $\eps$ both terms are $\le CB/L$. Fix this $\eps$. By Poincar\'e's inequality also
+\begin{equation}\label{Vb}|V(x)|\le C\int_{B_{2\eps}(x)}|D^2u|^2,\qquad\|DV\|_{L^1}\le C\eps B .\end{equation}
+Where $\mathsf G=DU^TDU$ is uniformly positive, the Gauss equation reads
+\[ K_U\det\mathsf G=\sum_l\det D^2U^l-\mathsf q(\mathsf G,D\mathsf G)=-\tfrac12\cc\mathsf G-\mathsf q(\mathsf G,D\mathsf G)\]
+with $\mathsf q$ smooth in $\mathsf G$ and quadratic in $D\mathsf G$. The same formula holds for $g_*$. In the difference, $\cc(\mathsf G-g_*)$ is bounded in $L^1$ by $CB/L+h^c$, and the terms from $\mathsf q$ by $C\|D(\mathsf G-g_*)\|_{L^2}^2+C\|D(\mathsf G-g_*)\|_{L^1}+C\|\mathsf G-g_*\|_{L^1}\le CB/L+h^c$. So the estimates for the curvature and for $DG$ hold for $U$, integrated over the set where $\mathsf G$ is uniformly close to $g_*$.
+
+\emph{(c) Bad discs.} Let $\eps_0>0$ be small. We let $\eps_0\to0$ slowly, for instance $\eps_0=L^{-1}$. The set where the integral in \eqref{Vb} exceeds $\eps_0$ is covered by $CB/\eps_0$ discs of radius $C\eps$, and $\mathsf G$ is close to $g_*$ outside. Let these discs grow at a common rate and merge when they meet, as in the ball construction of Jerrard and Sandier \cite{Je,Sa}, from a sum of radii $\le C\eps B/\eps_0\le h^{1/9}$ until this sum is $h^{1/16}$. (The first bound holds for small $h$, since $\eps\le h^{1/8}$ and $B/\eps_0\le L^{p+1}$.) The logarithm of the expansion factor is $\ge cL$. So at some time the disjoint discs $B_i$, of radii $r_i$, satisfy $\sum_ir_i\int_{\partial B_i}|D^2U|^2\le CB/L$. Put $d_i^2=r_i\int_{\partial B_i}|D^2U|^2\le CB/L$, which tends to zero because $p<1$. On $\partial B_i$ the oscillation of $DU$ is at most $Cd_i$. Replace $U$ in $B_i$ by the biharmonic function $\tilde U$ with the same Cauchy data. Scale $B_i$ to the unit disc, dividing $U$ by $r_i$, and subtract an affine function. Then the boundary values and the normal derivative are bounded by $Cd_i$ in $H^2$ and in $H^1$ of the circle. By elliptic regularity the scaled $\tilde U$ is bounded by $Cd_i$ in $H^{5/2}$ of the disc. This space embeds in $C^1$. So $D\tilde U$ differs from its mean on $\partial B_i$ by at most $Cd_i$ in all of $B_i$, and $\int_{B_i}|D^2\tilde U|^2\le Cd_i^2$. Since $\sum d_i^2\le CB/L$, the bending energy in $\bigcup B_i$ is $\le CB/L$. The circle $\partial B_i$ lies outside the initial discs, so $\mathsf G$ is close to $g_*$ on it, and $g_*$ varies by at most $Cr_i$ in $B_i$. So the metric is still uniformly close to $g_*$. In $\bigcup B_i$ the curvature integrals of the new surface and of $g_*$, and $\int|DG|^2$, are $\le CB/L+h^c$. The disc $D$ may be enlarged slightly such that $\partial D$ does not meet the $B_i$. The new map is of class $C^1\cap W^{2,2}$. Approximate it in this class by a smooth map $W$.
+\end{proof}
+
+\section{Lower bound II: convex points, concave points and caps}\label{sec:types}
+We work in a fixed disc $D^*$ with $\overline{D^*}\subset D$ and write $f_a=a\cdot W$ for unit vectors $a$, so $\nabla^2f_a=(a\cdot N)\II$. Let $k_*=\frac{60}7=\min K$. Approximate $W$ in $C^2(\overline{D})$ by a polynomial map before anything else is defined. (Shrink $D$ slightly first, so that $W$ is smooth up to the boundary.) This keeps the bounds of Proposition \ref{reg}. Let $S_-=\pm N(\{x\in D:K_W(x)\le0\})\subset S^2$, so $|S_-|\le C\delta$. If $a\notin S_-$, all critical points of $f_a$ are nondegenerate and none is a saddle. Let
+\[Z_0=\{K_W\le k_*/2\}\cup N^{-1}(S_-).\]
+Points outside $Z_0$ are \emph{of type $+$} ($\II>0$) or \emph{of type $-$} ($\II<0$).
+\begin{lemma}\label{z0}
+$|Z_0\cap D^*|\le\alpha_0:=C(\delta B)^{1/2}+C\delta$.
+\end{lemma}
+\begin{proof}
+$|\{K_W\le k_*/2\}|\le C\delta$ by Proposition \ref{reg}. Let $M(a)=\#N^{-1}(a)$ on a disc $D_\rho$, $D^*\subset D_\rho\subset D$, with $\int_{\partial D_\rho}|DN|\le CB^{1/2}$. Then $M=\deg(N,D_\rho,a)+2\#\{\text{preimages with }K_W<0\}$ for a.e.\ $a$. The degree is a function of bounded variation on $S^2$. Its variation is at most the length of $N(\partial D_\rho)$ and its $L^1$ norm is bounded, so its $L^2$ norm is $\le CB^{1/2}$. Hence $\int_{S_-}M\le C\delta+C\delta^{1/2}B^{1/2}$. By the area formula $\frac{k_*}2|N^{-1}(S_-)\cap\{K_W>\frac{k_*}2\}|\le\int_{S_-}M$.
+\end{proof}
+\textbf{Caps.} Let $x\notin Z_0$ be of type $+$, $a=N(x)$. Then $x$ is a strict local minimum of $f_a$. For $t>0$ let $\Omega_x(t)$ be the component of $\{f_a<f_a(x)+t\}$ that contains $x$. Until its closure meets $\partial D^*$ it is a disc and contains no other critical point, since there are no saddles. The height $d(x)$ at which this happens is the \emph{depth} of $x$ relative to $D^*$. For type $-$ use maxima. More generally, a component of a sublevel set of $f_a$, $a\notin S_-$, whose closure is in the open disc $D^*$ contains exactly one critical point, a minimum.
+
+The next lemma bounds the area of the points whose caps cross an annulus at almost constant height.
+\begin{lemma}\label{cross}
+Let $D_\rho$ be concentric discs in $D^*$, $R<R'$, $R'\le2R$, and $w>0$. Let $X$ be the set of $x\in D_R\setminus Z_0$ such that the growing cap of $x$ meets $\partial D_R$ for the first time at height $t_1$ and $\partial D_{R'}$ for the first time at height $t_2$, with $t_2-t_1\le w$. Then
+\[|X|\le\frac{Cw}{(R'-R)^2}\int_{D_{R'}}\big(|DN|+R^{-1}+|DG|\big).\]
+\end{lemma}
+\begin{proof}
+Let $x\in X$ be of type $+$, $a=N(x)$, $f=f_a-f_a(x)$. For $R<\rho<R'$ let $z_\rho$ be a point of $\partial D_\rho$ that is met first by the growing cap, and $m(\rho)=f(z_\rho)$. The function $m$ is increasing, with values in $[t_1,t_2]$, and Lipschitz with constant $\sup|DW|$, since from $z_\rho$ the circle $\partial D_{\rho'}$, $\rho'>\rho$, is reached along a radius. If $z_\rho$ is not a critical point of $f$, then $\{f<m(\rho)\}$ is connected near $z_\rho$ and belongs to the cap there. So at $z_\rho$ the function $f|_{\partial D_\rho}$ has a local minimum, since otherwise the cap would have met $\partial D_\rho$ earlier. (A critical point is excluded, as there are no saddles and the cap does not close up.) So $\nabla f(z_\rho)=\lambda\nu$ where $\nu$ is the outer unit normal of $\partial D_\rho$ with respect to $G$, identified with its image under $DW$, and $\lambda\ge0$. As $G$ is close to $g_*$, the angle between $\nu$ and the radius is bounded away from $\frac\pi2$. Moreover $\lambda\le Cm'(\rho)$ for a.e.\ $\rho$. Indeed, for $s$ close to $m(\rho)$ the set $\{f<s\}$ is connected near $z_\rho$ and belongs to the cap of height $s$. The point obtained from $z_\rho$ by moving inwards by $\Delta$ along the radius has $f=m(\rho)-c\lambda\Delta+o(\Delta)$ with $c$ bounded below, so $m(\rho-\Delta)\le m(\rho)-c\lambda\Delta+o(\Delta)$. So $\int\lambda\,d\rho\le Cw$, and $\lambda\le\mu:=Cw/(R'-R)$ for at least half of the radii. We may assume $\mu\le\frac12$. Otherwise the right side of the claim is at least $c\mu R/(R'-R)\ge c$ from the term $R^{-1}$ alone, and there is nothing to prove. For these radii
+\begin{equation}\label{par}a=\pm\sqrt{1-\lambda^2}\,N(z_\rho)+\lambda\,\nu(z_\rho),\qquad0\le\lambda\le\mu.\end{equation}
+Different $x\in X$ of the same type with the same $a$ have different $z_\rho$. Otherwise their caps would both contain the part of $\{f_a<f_a(z_\rho)\}$ near $z_\rho$, hence coincide, but a cap contains only one critical point. The map $(z,\lambda)\mapsto a$ on $\partial D_\rho\times[0,\mu]$ given by \eqref{par} has Jacobian at most $C(|DN|+R^{-1}+|DG|)$. Integrate the number of $x\in X$ with $N(x)=a$ over $a\in S^2$ and over $\rho$, and use the area formula:
+\[\frac{R'-R}2\cdot\frac{k_*}2|X|\le C\mu\int_{D_{R'}}\big(|DN|+R^{-1}+|DG|\big).\qedhere\]
+\end{proof}
+\section{Lower bound III: one type prevails}\label{sec:Q}
+For a small square $Q$ let $\kappa=\kappa(Q)$ be the smaller of the areas in $Q$ of the points of type $+$ and of type $-$.
+\begin{proposition}\label{Q}
+There are absolute constants $C_0,c_0'>0$, and $C_Q$ depending on $Q$, such that $\kappa>0$, $\delta<C_Q^{-1}$ and $|G-g_*|<C_Q^{-1}$ on $Q$ imply $C_Q(B/\kappa)^{C_0}\ge\delta^{-c_0'}$. Here $Q$ lies in the interior of a fixed compact set on which the bounds of Proposition \ref{reg} hold, and $|G-g_*|<C_Q^{-1}$ is assumed on a neighbourhood of $Q$ in this set.
+\end{proposition}
+\begin{corollary}\label{kap}
+If $p$ in \eqref{contra} is small enough, then $\kappa B^2\to0$ and $\alpha_0B^2\to0$ for every fixed $Q$. The bound on $p$ is absolute.
+\end{corollary}
+\begin{proof}
+We have $\delta\le CL^{p-1}$ and $\kappa\le C_QB\delta^{c_0'/C_0}\le C_QL^{p-(1-p)c_0'/C_0}$. For small $p$ (precisely, for $p<\frac16$ and $3p<(1-p)c_0'/C_0$) this is $\ll L^{-2p}$. Also $\alpha_0\le CL^{(2p-1)/2}\ll L^{-2p}$.
+\end{proof}
+It matters that $C_0,c_0'$ are absolute, because in Section \ref{sec:end} the squares $Q$ exhaust the disc. This holds since $K\in[\frac{60}7,15]$ and $G\to g_*$ uniformly, so all ellipticity constants below are absolute.
+
+The rest of this section proves Proposition \ref{Q}. We write ``poly'' for any quantity bounded by a constant (depending on $Q$) times a fixed power of $B/\kappa$, and $\mathrm{poly}^{-1}$ for its reciprocal. We may assume $B\ge1$, $\kappa\le1$. The exponents $C_0,c_0'$ are fixed at the end and depend only on the finitely many exponents that occur below. If the proposition fails for some $Q$ with these exponents, there is a sequence of counterexamples with $C_Q\to\infty$. Along it $\delta\to0$, $G\to g_*$ uniformly on $Q$, and $\delta^\beta\,\mathrm{poly}\to0$ for each of the finitely many products used below. We derive a contradiction. In particular $\alpha_0\le\kappa^2\,\mathrm{poly}^{-1}$ for each power that is used.
+
+\subsection{An elliptic system for sums over sheets}
+Let $\mathcal R$ be a bounded planar domain with piecewise smooth boundary and $X,Y,p,q$ Lipschitz functions on $\overline{\mathcal R}$. Put $P=(p,Y):\mathcal R\to\R^2$, with coordinates $(\sigma,t)$ in the target. For a two-form $\eta=e\,dx_1\wedge dx_2$ let $\pf\eta$ be the push-forward of the signed measure $e\,dx_1dx_2$. Let $H_1,H_2$ be the densities of $\pf(X\,dp\wedge dY)$ and $\pf(q\,dp\wedge dY)$, that is, the sums of $\pm X$ and of $\pm q$ over the preimages under $P$. Let $\mathcal O$ be an open set with $\mathcal O\cap P(\partial\mathcal R)=\emptyset$.
+\begin{lemma}\label{CR}
+In the sense of distributions in $\mathcal O$,
+\begin{equation}\label{cr}
+\partial_\sigma H_1=\pf(dX\wedge dY),\quad\partial_tH_1=-\pf(dX\wedge dp),\quad\partial_\sigma H_2=\pf(dq\wedge dY),\quad\partial_tH_2=\pf(dp\wedge dq).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $\psi\in C_c^\infty(\mathcal O)$ the function $\psi\circ P$ vanishes near $\partial\mathcal R$. By Stokes' theorem
+\[0=\int_{\mathcal R}d\big(\psi(P)X\,dY\big)=\int_{\mathcal R}\psi_\sigma(P)X\,dp\wedge dY+\int_{\mathcal R}\psi(P)\,dX\wedge dY .\]
+This is the first equation. The others follow in the same way from $\psi(P)X\,dp$, $\psi(P)q\,dY$ and $\psi(P)q\,dp$.
+\end{proof}
+\emph{Meaning.} Let $f$ be a function of $(x,y)$, $X=x$, $Y=y$, $p=f_x$, $q=f_y$. Then $dX\wedge dp+dY\wedge dq=0$ and $dp\wedge dq=\det D^2f\,dX\wedge dY$. If $\det D^2f=1$, then \eqref{cr} are the Cauchy--Riemann equations for $H_1+iH_2$, wherever the convex and concave parts of $f$ lie. Let $\mathcal O$ consist of points with $\sigma$ larger than the values of $f_x$ at the ends of the line $y=t$. Then $-H_1(\sigma,t)$ is the length of $\{x:f_x(x,t)>\sigma\}$, and $H_1=H_2=0$ for $\sigma>\max f_x(\cdot,t)$.
+
+\subsection{A block with small energy}
+\emph{Coordinates.} Let $\varrho(r)$ solve $\varrho'/\varrho=1/F_*$, $\varrho\sim r$ as $r\to0$. Then $g_*=(F_*/\varrho)^2(d\varrho^2+\varrho^2d\theta^2)$. In this section we use these conformal coordinates, so $g_*=\Lambda^2|dx|^2$ with $\Lambda$ bounded above and below on $Q$ by constants depending on $Q$. On each block below we rescale the domain by the (almost constant) factor $\Lambda$, so that $g_*$ is close to the Euclidean metric there, and side lengths of blocks refer to these rescaled coordinates. The target is not rescaled. So $K$, and hence the constants $k_0,k_1$ below, do not depend on $Q$. As $G\to g_*$ uniformly, the linear changes of coordinates below are similarities up to a small error, so squares and discs keep their shape. Types, $Z_0$ and depth do not depend on the coordinates, and $\kappa$ changes at most by a factor depending on $Q$.
+
+\emph{Choice of the block.} Let $\varrho_0=c\,\eps_0\kappa^{1/2}/B$, where $\eps_0$ is a small absolute constant. Divide $Q$ (of area one, say) into squares $Q_j$ of side $\varrho_0$. Points of $Z_0$ can be neglected, because $\alpha_0\ll\kappa^2\varrho_0^2$. Let $\theta_j$ be the fraction of type $+$ in $Q_j$. We claim that there are at least $c\kappa^{1/2}/\varrho_0$ squares of side $\varrho_0$, with bounded overlap, in which both types have relative area at least $\kappa/20$. If this holds for the $Q_j$ themselves, we are done. Otherwise the $Q_j$ with $\kappa/10\le\theta_j\le1-\kappa/10$ have total area $\le c\kappa^{1/2}\varrho_0\ll\kappa$. The $Q_j$ with $\theta_j<\kappa/10$ contain together at most area $\kappa/10$ of type $+$. So the $Q_j$ with $\theta_j>1-\kappa/10$ have total area $\ge\kappa/2$, and in the same way those with $\theta_j<\kappa/10$. By the discrete isoperimetric inequality there are $\ge c\kappa^{1/2}/\varrho_0$ adjacent pairs with $\theta_j\le\frac12<\theta_{j'}$. Between the two squares of a pair there is a translate with fraction exactly $\frac12$. This proves the claim.
+
+Since $\int|\II|^2\le CB$, for one of these squares, $Q_{\varrho_0}$, the energy in the concentric square $S$ of side $8\varrho_0$ is $\le\eps_0$. (Extend $Q$ slightly.) As $|D^2W|\le C(|\II|+|DG|)$ and $\int_S|DG|^2\le C\varrho_0^2+C\delta$, also $\int_S|D^2W|^2\le C\eps_0$. Shrink $S$ slightly such that $DW$ oscillates by at most $C\eps_0^{1/2}$ on $\partial S$. Choose coordinates in $\R^3$, and make a linear change of coordinates in the domain, such that $DW$ is close to $(e_1,e_2)$ and $N$ is close to $e_3$ on $\partial S$. A rotation of the $e_1,e_2$ plane is still free. As $DW$ is bounded and $\int_S|D^2W|^2\le C\eps_0$, the inequalities of Poincar\'e and Morrey show that, up to a translation, $(W_1,W_2)$ differs from the identity by at most $C\eps_0^{1/4}\varrho_0$ on all of $S$. The replacement in small discs below changes this by at most the sum of their radii times $C$.
+
+\emph{Tentacles.} As $N(\partial S)$ lies in a small neighbourhood of $e_3$, the degree of $N$ on $S$ is constant outside this neighbourhood. It is $0$ there, because $\int_S|K_W|\le C\varrho_0^2+\delta$ is small. So
+\[\int_{\{N_3\le3/4\}}|K_W|\,dA\le2\int_SK_W^-\,dA\le C\delta .\]
+Since $\{K_W\le k_*/2\}$ has area $\le C\delta$, we get $|\{N_3\le\frac34\}|\le C\delta$ and $\int_{\{N_3\le3/4\}}|DN|\le C(\delta\eps_0)^{1/2}$. By the coarea formula some level set of $N_3$ with level in $(\frac12,\frac34)$ has length $\le C\delta^{1/2}$. Hence $\{N_3\le\frac12\}$ is covered by finitely many disjoint closed discs $\beta_i$ of radii $r_i$ with
+\[\sum_ir_i\le C\delta^{1/2},\qquad\{N_3\le\tfrac12\}\cap\bigcup\partial\beta_i=\emptyset .\]
+Replace $S$ by a slightly smaller concentric square whose boundary meets no $\beta_i$ and on which $DW$ still oscillates by at most $C\eps_0^{1/2}$. This is possible, because the $\beta_i$ exclude a set of side lengths of measure $\ll\varrho_0$. Keep only the $\beta_i$ inside, and put $\beta=\bigcup\beta_i$.
+
+\emph{The four functions.} On $S$ let
+\[(p,q)=-\frac{(N_1,N_2)}{\max(N_3,\frac12)} .\]
+On $S\setminus\beta$ let $(X,Y)=(W_1,W_2)$. In $\beta_i$ let $(X,Y)$ be a cone extension: with polar coordinates $\varrho\in[0,1]$, $\theta$ in $\beta_i$ and boundary values $\gamma_i(\theta)$, put $(X,Y)=\mathsf c_i+\varrho(\gamma_i(\theta)-\mathsf c_i)$, where $\mathsf c_i\in\R^2$ is at distance $\le Cr_i$ from $\gamma_i$. These functions are Lipschitz, $(X,Y)$ with a constant $C$. On $S\setminus\beta$ we have $dW_3=p\,dX+q\,dY$, $dX\wedge dY>0$ and $dp\wedge dq=N_3^{-4}K_W\,dX\wedge dY$. Therefore
+\begin{equation}\label{err}
+dX\wedge dp+dY\wedge dq=\nu_2,\qquad dp\wedge dq=k\,dX\wedge dY+\nu_1,\qquad|\nu_1|(S)+|\nu_2|(S)\le\delta_1:=C\delta^{1/2},
+\end{equation}
+with a measurable $k$, $k_0\le k\le k_1$, where $k_0,k_1>0$ are absolute. Outside $\beta$ take $k=N_3^{-4}K\,dA_{g_*}/dA_G$, and in $\beta$ take $k=k_0$. In $\beta$ the errors are bounded by $C\int_\beta|DN|\le C|\beta|^{1/2}$ and $C\int_\beta(|K_W|\,dA+1)\le C|\beta|+C\delta$.
+
+\emph{Good lines.} The sets $Y(\beta)$ and $X(\beta)$ have measure $\le C\sum r_i\le C\delta_1$. The map $(X,Y)$ is close to the identity on $\partial S$, has degree one over the interior of the image curve, and has positive Jacobian outside $\beta$. So a point inside, but outside $(X,Y)(\beta)$, has exactly one preimage. The whole set $\{Y=t\}$ in $S$ need not be connected, because $\partial S$ is mapped only close to a square. We therefore work in an inner square. We may take $S$ of half side $\ge3.8\varrho_0$. Then for small $\eps_0$ the square $E=[-\frac52\varrho_0,\frac52\varrho_0]^2$ in the $(X,Y)$ plane, with any direction of the axes and centred at the image of the centre of $S$, lies inside the image of $\partial S$ at distance $\ge c\varrho_0$ from it. For $t\notin Y(\beta)$ the set $\{Y=t\}\cap(X,Y)^{-1}(E)$ is mapped bijectively, hence homeomorphically, onto a segment. So it is one arc, on which $X$ is a coordinate. This arc is what we call a good line. Over good lines $W$ is the graph of a function $f(X,Y)$, with $p=f_x$ and $q=f_y$.
+
+\emph{Bad lines.} Let $j(t)=\sum_i\int_{\{Y=t\}\cap\beta_i}|dX|$. For a suitable choice of the $\mathsf c_i$,
+\begin{equation}\label{bad}
+\|j\|_{L^b}\le C_b\sum_ir_i^{1+1/b}\le C_b\delta_1\qquad(1\le b<2),
+\end{equation}
+and the same holds with $X$ and $Y$ exchanged. Indeed let $\gamma_i-\mathsf c_i=(\xi,\eta)$, so $|\xi|,|\eta|,|\xi'|,|\eta'|\le Cr_i$. On $\{Y=t\}$, with $\tau=t-\mathsf c_{i,2}$, we have $\varrho\,\eta=\tau$ and $X-\mathsf c_{i,1}=\tau\xi/\eta$, where $|\eta|\ge|\tau|$. So
+\[
+\int_{\{Y=t\}\cap\beta_i}|dX|\le C|\tau|r_i^2\int_{\{|\eta|\ge|\tau|\}}\eta^{-2}\,d\theta\le C|\tau|^{-1/2}r_i^2\int|\eta|^{-1/2}\,d\theta .
+\]
+Averaging over $\mathsf c_{i,2}$ and $\mathsf c_{i,1}$ in intervals of length $r_i$ we find $\mathsf c_i$ with $\int|\eta|^{-1/2}d\theta+\int|\xi|^{-1/2}d\theta\le Cr_i^{-1/2}$. The term is then $\le Cr_i^{3/2}|\tau|^{-1/2}$ for $|\tau|\le Cr_i$ and zero otherwise. This gives \eqref{bad}.
+
+\subsection{Lines on which $p$ rises and falls}
+Let $Q'$ be a square in the $(X,Y)$ plane with sides parallel to the axes, of side $\le1.5\varrho_0$, centred at the centre of $E$, that contains the image of $Q_{\varrho_0}$. Let $D_1\subset D_2\subset S$ be the discs of radii $1.6\varrho_0$ and $2.2\varrho_0$ about the centre of $S$. For small $\eps_0$ the preimage of $Q'$ lies in $D_1$, and $(X,Y)$ maps $D_2$ into $[-2.3\varrho_0,2.3\varrho_0]^2\subset E$. In this subsection depth is relative to $D_2$. By Lemma \ref{cross} with $D_R=D_1$, $D_{R'}=D_2$ and $w=2d$,
+\[
+|\{x\in D_1\setminus Z_0:d(x)<2d\}|\le\alpha_0+\frac{Cd}{\varrho_0}(1+B)^{1/2}.
+\]
+Let $c'$ be a small absolute constant and fix $d=\mathrm{poly}^{-1}$ such that the right side is $\le c'\kappa^2\varrho_0^2$. Delete from $Q'$ the images of these points and of $Z_0$, and the lines $X\in X(\beta)$ and $Y\in Y(\beta)$. In total area $\le Cc'\kappa^2\varrho_0^2$ is deleted, and every remaining point is of type $+$ or $-$ with depth $\ge2d$. The remaining points of each type have area $\ge c\kappa\varrho_0^2$. So their projections $A^X_\pm$, $A^Y_\pm$ to the axes have measure $\ge c_3\kappa\varrho_0$. The product $(A^X_+\setminus A^X_-)\times(A^Y_-\setminus A^Y_+)\subset Q'$ contains no remaining point, hence has area $\le Cc'\kappa^2\varrho_0^2$. If both $|A_+^X\cap A_-^X|$ and $|A_+^Y\cap A_-^Y|$ were $<\frac{c_3}2\kappa\varrho_0$, this area would be $\ge\frac{c_3^2}4\kappa^2\varrho_0^2$, a contradiction if $c'$ is small. So, after exchanging $X$ and $Y$ if necessary (a rotation by a right angle), there is a set of $t$ of measure $\ge\mathrm{poly}^{-1}$ such that the good line $\{Y=t\}$ contains points of both types of depth $\ge2d$.
+
+Let $x$ be a point of type $+$ and depth $\ge2d$ on a good line. Here $N_3>\frac12$, and $N(x)\cdot(W-W(x))/N_3(x)$ is $f$ minus its tangent plane at $x$. It is $\ge0$ on the cap and $\ge d$ on the boundary of the cap of height $d$, which is compact in $D_2$. The line leaves the cap in both directions within length $C\varrho_0\le1$. So by the mean value theorem there are points on the line, on both sides of $x$ and in $D_2$, at which $p\ge p(x)+d$ (to the right) and $p\le p(x)-d$ (to the left). For type $-$ it is the other way round. A function that somewhere rises by $d$ and somewhere falls by $d$ has an interval in whose interior its maximum exceeds both end values by at least $d/2$, or the same with a minimum. After a reflection $e_3\to-e_3$ the first case holds for at least half of the $t$.
+
+Discard the lines with $\int(|p_x|^2+|q_x|^2+|p_y|^2)\,dx>M$, where $M$ is poly. On the rest $p$ is H\"older continuous in $x$ with a constant poly. So the ends of the interval may be moved by $\mathrm{poly}^{-1}$. By Fubini there are fixed $\alpha<\alpha'$, not in $X(\beta)$, and a set $I$ of $t$ with $|I|\ge\mathrm{poly}^{-1}$ such that for $t\in I$
+\begin{equation}\label{hill}
+m(t):=\max_{\{Y=t,\ \alpha\le X\le\alpha'\}}p\ \ge\ \max\big(p(\alpha,t),p(\alpha',t)\big)+\tfrac d4,\qquad\int_\alpha^{\alpha'}p_x(x,t)^2dx\le M,
+\end{equation}
+and $\int p_y^2\,dy\le$ poly on the two lines $X=\alpha$, $X=\alpha'$. Choose good values $t_\pm$ with $2.32\varrho_0<|t_\pm|<2.45\varrho_0$, $t_-<0<t_+$, and let $\mathcal R=(X,Y)^{-1}\big((\alpha,\alpha')\times(t_-,t_+)\big)$. The sides of this rectangle are parts of good lines, so their preimage is a simple closed curve $J_0$ in $S$. The part of $S$ outside $J_0$ is connected, does not meet the preimage of the sides, and contains points mapped outside the rectangle. So $\mathcal R$ is the domain bounded by $J_0$, and it contains all preimages of points of the rectangle.
+
+\subsection{Smallness propagates}
+Let $r=\mathrm{poly}^{-1}$ be small. Since $m$ is bounded, we may divide the $(\sigma,t)$ plane into poly many squares of side $r/16$ and pass to a subset $I'\subset I$, $|I'|\ge\mathrm{poly}^{-1}$, such that $(m(t),t)$ lies in one of them for all $t\in I'$. Let $\omega_0$ be its centre and $\mathcal B=B_r(\omega_0)$. As $p(\alpha,\cdot)$ and $p(\alpha',\cdot)$ are H\"older continuous with constant poly, $\mathcal B$ and the set to the right of $\mathcal B$ do not meet $P(\partial\mathcal R)$ if $r$ is small enough.
+
+\emph{The equation.} Let $w=-H_1$. By \eqref{cr}, for $(\sigma,t)\in\mathcal B$,
+\[
+w(\sigma,\cdot)=\int_\sigma^\infty\pf(dX\wedge dY),\qquad w_k(\sigma,\cdot):=\int_\sigma^\infty\pf(k\,dX\wedge dY).
+\]
+Split $dX\wedge dY$ into its positive and negative parts. The negative part lives in $\beta$ and contributes at most $j(t)$ to these integrals. For the positive part the second integral is $\theta$ times the first with a measurable $\theta(\sigma,t)\in[k_0,k_1]$. So $w_k=\theta w+e$ with $|e|\le Cj(t)$. From \eqref{cr} and \eqref{err},
+\begin{equation}\label{sys}
+\partial_tw-\partial_\sigma H_2=\pf\nu_2,\qquad\partial_\sigma(\theta w+e)+\partial_tH_2=\pf\nu_1 .
+\end{equation}
+Here $\pf(k\,dX\wedge dY)=-\partial_\sigma w_k$. The functions $w,H_2$ are bounded: $W$ is a polynomial map in the original coordinates, and the conformal coordinates are real analytic functions of these. So $P$ is a subanalytic map on a compact set, and the number of its isolated preimages is bounded. This bound is used only qualitatively. For the size we have $\|w\|_{L^1(\mathcal B)}+\|H_2\|_{L^1(\mathcal B)}\le C\int_S|DN|\le C$.
+
+\emph{Removing the errors.} There is a field $v$ with $\partial_tv_1-\partial_\sigma v_2=\pf\nu_2$ in $\mathcal B$ and $\|v\|_{L^b(\mathcal B)}\le C_b\delta_1$ for $b<2$ (convolve the measure with $\nabla^\perp\log|\cdot|/2\pi$). So $(w,H_2)=\nabla\Psi+v$ in $\mathcal B$, and by \eqref{sys} and \eqref{bad}
+\[
+\operatorname{div}(\mathsf A\nabla\Psi)=\mu_1+\operatorname{div}\mathsf F,\qquad\mathsf A=\begin{pmatrix}\theta&0\\0&1\end{pmatrix},\qquad|\mu_1|(\mathcal B)+\|\mathsf F\|_{L^b(\mathcal B)}\le C_b\delta_1 .
+\]
+By Meyers' theorem \cite{Me} there is $b<2$, depending only on $k_0,k_1$, such that the Dirichlet problem for this operator is uniquely solvable in $W^{1,b}_0(\mathcal B)$ with right-hand side in $W^{-1,b}(\mathcal B)$. This space contains measures. Let $\zeta$ be the solution; then $\|\nabla\zeta\|_{L^b(\mathcal B)}\le\mathrm{poly}\,\delta_1$. The function $\chi=\Psi-\zeta\in W^{1,b}$ solves $\operatorname{div}(\mathsf A\nabla\chi)=0$. For $b$ close to $2$ this implies $\chi\in W^{1,2}_{loc}$ \cite{Me,IS}. Let $\chi^*$ be the conjugate function, $\nabla\chi^*=(\mathsf A\nabla\chi)^\perp$. It solves $\operatorname{div}\big((\det\mathsf A)^{-1}\mathsf A\nabla\chi^*\big)=0$, which is again uniformly elliptic. Then $\Xi=\chi+i\chi^*$ is quasiregular in $\mathcal B$ with a distortion that depends only on $k_0,k_1$, $|\nabla\Xi|\le C|\nabla\chi|$, and $\|\nabla\Xi\|_{L^1(\mathcal B)}\le$ poly. By Poincar\'e's inequality and the interior estimates of De Giorgi and Moser, $\Xi$ oscillates by at most poly on $B_{3r/4}(\omega_0)$.
+
+\emph{A segment.} For $t\in I'$ and $\sigma>m(t)$ there are no preimages under $P$ in $\mathcal R$, so $w=H_2=0$, that is, $\nabla\chi=-v-\nabla\zeta$. By Fubini there is $t_0\in I'$ with
+\[
+\int_J|\nabla\Xi(\sigma,t_0)|\,d\sigma\le\mathrm{poly}\;\delta_1,\qquad J=\big\{\sigma:\tfrac r8<\sigma-\omega_{0,1}<\tfrac r4\big\},
+\]
+and such that $\Xi$ is absolutely continuous on this segment. So for some constant $z_0$ we have $|\Xi-z_0|\le\mathrm{poly}\,\delta_1$ on $J\times\{t_0\}$, and $|\Xi-z_0|\le$ poly on $B_{3r/4}(\omega_0)$. By Sto\"ilow's factorisation \cite{AIM}, $\Xi-z_0$ is holomorphic after a quasiconformal change of variables, which maps the segment to a continuum of comparable relative size. More precisely, normalise the change of variables such that it maps $B_{3r/4}(\omega_0)$ onto the unit disc and $\omega_0$ to $0$. As the distortion depends only on $k_0,k_1$, the image of $B_{r/2}(\omega_0)$ lies in a fixed smaller disc, and the part of the segment in it has an image of diameter $\ge c(k_0,k_1)$. The harmonic measure of this continuum is therefore bounded below on the smaller disc by an absolute $c_1>0$. The two-constants theorem gives
+\[
+|\Xi-z_0|\le\mathrm{poly}\;\delta_1^{c_1}\quad\text{on }B_{r/2}(\omega_0),\qquad c_1=c_1(k_0,k_1)>0 .
+\]
+With Caccioppoli's inequality $\int_{B_{r/4}(\omega_0)}|\nabla\chi|\le\mathrm{poly}\,\delta_1^{c_1}$, hence $\int_{B_{r/4}(\omega_0)}|w|\le\mathrm{poly}\,\delta_1^{c_1}$.
+
+\emph{Contradiction.} Let $t\in I'$ and $m(t)-\frac r8<\sigma<m(t)-\frac r{16}$. These points lie in $B_{r/4}(\omega_0)$. On the good line $t$, $w(\sigma,t)$ is the length of $\{x\in(\alpha,\alpha'):p>\sigma\}$. By \eqref{hill} $p$ needs a length $\ge(r/16)^2/M$ to fall from $m(t)$ to $\sigma$. So
+\[\int_{B_{r/4}(\omega_0)}|w|\ge|I'|\cdot\frac r{16}\cdot\frac{r^2}{256M}\ge\mathrm{poly}^{-1}.\]
+Together, $\mathrm{poly}\ge\delta_1^{-c_1}$, a contradiction. This proves Proposition \ref{Q}. \qed
+
+\section{Lower bound IV: conclusion}\label{sec:end}
+We complete the proof of Theorem \ref{C}. Fix $p$ as in Corollary \ref{kap}. Cover a compact subset of $\{r<1\}$ by finitely many small squares. By Corollary \ref{kap} one type prevails in each of them, and on overlapping squares the choices agree. Choose the orientation of $N$ such that this is type $+$, and write $\II^-$ for the negative part of $\II$. Outside $Z_0$ and the points of type $-$ it vanishes, so $\int|\II^-|\le((\kappa+\alpha_0)CB)^{1/2}$ up to a constant. Everything above holds on $\{r\le1-\sigma\}$ for each fixed $\sigma>0$, with constants that depend on $\sigma$. Choosing first $\sigma$ and then $k$ large, we get $\sigma_k\to0$, discs $D^k=\{r\le1-\sigma_k\}$ with boundary $\beta_k$ of length $\ell_k\to0$, and maps $W_k$ on $D^k$ with
+\begin{equation}\label{epsk}
+\eps_k:=\int_{D^k}|\II^-|\,dA\to0,\qquad\eps_k\mathcal W_k^{1/2}\to0,\qquad\mathcal W_k:=1+\int_{D^k}|\II|^2\,dA .
+\end{equation}
+(For fixed $\sigma$ we have $\mathcal W_k\le C(\sigma)B_k$, and the second limit follows from $(\kappa+\alpha_0)B^2\to0$. The sequence is chosen such that also $\alpha_0\to0$ on $D^k$, although the constant in $\alpha_0$ depends on $\sigma_k$.) Translate so that $0\in W_k(\beta_k)$, hence $|W_k|\le\ell_k$ on $\beta_k$. From now on depth is relative to $D^k$, and ``cap'' means $\Omega(t)$ for an extremum of $f_a$, $a\notin S_-$, with $t$ less than its depth. Its level curves $\Gamma_t$ are regular closed planar curves with rotation number $1$. If $\tau$ is the unit tangent of $\Gamma_t$ and $\mathsf k$ its curvature, then $|\II(\tau,\tau)|=|\mathsf k||\nabla f_a|$, and by the coarea formula
+\begin{equation}\label{co}
+\int dt\int_{\Gamma_t}|\mathsf k|\,ds=\int|\II(\tau,\tau)|\,dA .
+\end{equation}
+
+\textbf{8.1. Deep caps are of type $+$.} The plane normal to $\tau$ contains $a$, $N$ and the unit vector along $\nabla f_a$. As $\nabla f_a\ne0$ on $\Gamma_t$, the sign that relates $\II(\tau,\tau)$ to $\mathsf k$ (measured towards the inside) is constant in the whole cap. If the extremum were of type $-$, \eqref{co} without absolute values would give $\int\II(\tau,\tau)=-2\pi d$ for depth $d$, so $2\pi d\le\eps_k$. So all caps of depth $>\eps_k$ are of type $+$, and $\int dt\int_{\Gamma_t}\mathsf k^-ds\le\eps_k$. As $\int_{\Gamma_t}\mathsf k=2\pi$, $\int_{\Gamma_t}|\mathsf k|=2\pi+2\int_{\Gamma_t}\mathsf k^-$.
+
+\textbf{8.2. No collapse to a point.}
+\begin{lemma}\label{nocol}
+There is $c_1>0$ with $\max_{r\le1/2}|W_k|\ge c_1$ for large $k$.
+\end{lemma}
+\begin{proof}
+For $x\in\{r<\frac14\}\setminus Z_0$ let $t_1<t_2$ be the heights at which its cap first meets $\{r=\frac13\}$ and $\{r=\frac12\}$. Let $X_w$ be the set of such $x$ with $t_2-t_1\le w$. By Lemma \ref{cross}, $|X_w|\le\alpha_0+Cw\mathcal W_k^{1/2}$ with $C$ independent of $\sigma_k$, and $\alpha_0\to0$. Choose $w_k$ with $\eps_k/w_k\to0$ and $w_k\mathcal W_k^{1/2}\to0$, which is possible by \eqref{epsk}. Then there is $x\notin X_{w_k}\cup Z_0$. Its depth exceeds $w_k>\eps_k$, so $x$ is of type $+$, and by 8.1 there is $t\in(t_1,t_2)$ with $\int_{\Gamma_t}\mathsf k^-\le1$. The curve $\Gamma_t$ lies in $\{r\le\frac12\}$ and encloses a set that joins $\{r<\frac14\}$ to $\{r=\frac13\}$, so its length is at least $c$. A closed planar curve in a ball of radius $m$ has length $\le m\int|\mathsf k|\le m(2\pi+2)$. So $m\ge c_1$.
+\end{proof}
+
+\textbf{8.3. Bound for $\II$ on caps.} Consider caps $\Omega_k(t)$, in directions $a_k\to a$, of depth $d_k\ge d>0$, whose extrema (say minima) $x_k$ converge to $x\ne p_*$.
+\begin{lemma}\label{bv}
+For $0<\eta<d/2$, $\int_{\Omega_k(d-\eta)}|\II|\le C(\eta)$.
+\end{lemma}
+\begin{proof}
+Let $|a'-a_k|\le c\eta$, $a'\notin S_-$. On $\Omega_k(d-\eta/4)$, $f_{a'}$ differs from $f_{a_k}$ by a constant and at most $\eta/16$. So a component of a sublevel set of $f_{a'}$ contains $\Omega_k(d-\eta)$ and has closure in $\Omega_k(d-\eta/4)$. It is a cap of $f_{a'}$, since it contains only one critical point. By 8.1 $\int_{\Omega_k(d-\eta)}|\II(\tau_{a'},\tau_{a'})|\le C$, where $\tau_{a'}$ is the unit vector along $N\times a'$. Average over $a'$. For every $N\in S^2$ the directions $N\times a'$, with $a'$ in a ball of radius $c\eta$ minus a set of measure $C\delta$, are not concentrated near one line. So the average of $\II(\tau_{a'},\tau_{a'})$ is at least $c(\eta)|\II|-C|\II^-|$.
+\end{proof}
+The $W_k$ are uniformly Lipschitz. Let $W_k\to y$ locally uniformly, for a subsequence; $y$ extends continuously by $y(p_*)=0$. By Lemma \ref{bv}, for a further subsequence, $N_k$ and $DW_k$ are bounded in $BV$ and converge in $L^1$ and a.e.\ on compact parts of the limit cap $\Omega$, the component of $\{f_a<f_a(x)+d\}$ containing $x$, where now $f_a=a\cdot y$. So $Dy^TDy=g_*$ a.e.\ in $\Omega$.
+
+\textbf{8.4. Tangent planes support.} For almost every $t<d$, for a subsequence, $\int_{\Gamma_t}\mathsf k^-\to0$ and $\int_{\Gamma_t}|DN_k|\le C(t)$ by the coarea formula. Fix such $t$. The closed curve $\Gamma_t$ has rotation number $1$. So there is $E_k\subset S^2$ with $|E_k|\le C(\int_{\Gamma_t}\mathsf k^-+\delta)\to0$ such that for $b\notin E_k$ the restriction of $f_b$ to $\Gamma_t$ has one maximum and one minimum, both nondegenerate, $b\notin S_-$, and $\pm b\notin N_k(\Gamma_t)$, so that $\nabla f_b\ne0$ on $\Gamma_t$. Let $b\notin E_k$ and let $x'\in\Omega_k(t)$ be an interior local minimum of $f_b$. We claim that $x'$ is the only interior minimum and the global minimum of $f_b$ on $\overline{\Omega_k(t)}$. For each value $\varsigma$ the set $\{f_b<\varsigma\}\cap\Gamma_t$ is connected. So of the components of $\{f_b<\varsigma\}$ at most one, $U_1$, meets $\Gamma_t$. Two components that do not meet $\Gamma_t$ can only merge at a saddle. A component $U_2$ that does not meet $\Gamma_t$ can merge with $U_1$ only at a saddle or at the maximum $y_0$ of $f_b|_{\Gamma_t}$. At $y_0$, if $f_b$ decreases inwards, the set $\{f_b<f_b(y_0)\}$ is connected near $y_0$ and belongs to $U_1$. If it increases inwards, this set consists near $y_0$ of two pieces along $\Gamma_t$, both in $U_1$. So nothing merges, while $\Omega_k(t)$ is connected. Hence there is only one component for every $\varsigma$, and the claim follows.
+
+Let $M_t(b)$ be the number of preimages of $b$ under $N_k$ in $\Omega_k(t)$. As in Lemma \ref{z0}, with $\int_{\Gamma_t}|DN_k|\le C(t)$ in place of $CB^{1/2}$,
+\begin{equation}\label{equi}
+\int_EM_t\le C\delta+C(t)|E|^{1/2}\qquad(E\subset S^2).
+\end{equation}
+So the set of $x'\in\Omega_k(t)$ with $N_k(x')\in E_k$ has area tending to zero. All other points outside $Z_0$ and the points of type $-$ satisfy $N_k(x')\cdot(W_k-W_k(x'))\ge0$ on $\Omega_k(t)$. In the limit, for a.e.\ $x'\in\Omega(t)$,
+\begin{equation}\label{supp}
+N(x')\cdot(y-y(x'))\ge0\quad\text{on }\Omega(t).
+\end{equation}
+Let $\mathcal C_t$ be the closed convex hull of $y(\Omega(t))$. So $y(\Omega(t))\subset\partial\mathcal C_t$.
+
+\textbf{8.5. $\mathcal C_t$ has interior.} It is not a segment or a point, because $Dy$ has rank two. Suppose $\mathcal C_t\subset e^\perp$. As $y$ preserves area locally, $y(x')$ is a relative interior point of $\mathcal C_t$ for $x'$ in a set of positive area, and there $N=\pm e$ by \eqref{supp}. By Egorov's theorem there is a set $A_1$ of positive area on which $N_k\to\pm e$ uniformly. Then $k_*|A_1|-\delta\le\int_{A_1}|K_{W_k}|\le\int_EM_t$ with $E$ a shrinking neighbourhood of $\pm e$. This contradicts \eqref{equi}.
+
+\textbf{8.6. $y$ is a smooth strictly convex embedding of $\Omega(t)$.} The points where $\partial\mathcal C_t$ has no tangent plane form a null set, and so does its preimage, because $y$ preserves area locally. By \eqref{supp} $N$ is the inner normal of $\partial\mathcal C_t$ at $y(x')$ for a.e.\ $x'$. So in bi-Lipschitz charts of $\partial\mathcal C_t$, oriented by the inner normal, $y$ is Lipschitz with $Dy$ isometric and orientation preserving a.e. Hence $y$ is quasiregular and not constant, so open and discrete. Off a discrete set it is a local homeomorphism. If $y:U\to V$ is a homeomorphism, its inverse is quasiconformal with isometric derivative a.e. It is absolutely continuous on almost all lines of a chart in which $V$ is a graph. Given a curve in $V$ over a polygonal line, almost all small parallel translates avoid the exceptional null set up to length zero, and their preimages have the same length. The lengths of the translates converge, because derivatives of convex functions converge a.e.\ along parallel segments. Curves over polygonal lines suffice. Indeed let $\gamma$ be a Lipschitz curve in the chart, $\varphi$ the convex function whose graph is $V$, and $\gamma_n$ the inscribed polygonal lines for equal partitions, so $\gamma_n'\to\gamma'$ a.e. At a.e.\ point all subgradients $\xi$ of $\varphi$ at $\gamma$ satisfy $\xi\cdot\gamma'=(\varphi\circ\gamma)'$, and subgradients at $\gamma_n$ accumulate only at subgradients at $\gamma$. So $(\varphi\circ\gamma_n)'\to(\varphi\circ\gamma)'$ a.e., and the lengths converge. So the inverse is $1$-Lipschitz for the length metric of $\partial\mathcal C_t$, and so is $y$. So $V$ is a convex surface isometric to $(U,g_*)$. By Pogorelov's theorem \cite{Pog} it is smooth and strictly convex.
+
+\emph{Injectivity.} Otherwise, since $y$ is open and discrete, there are disjoint discs $U_1,U_2$ on which $y$ is a homeomorphism onto the same $V$. By Gauss's theorem for $V$ the area of its normal image is $\int_{U_1}K=\int_{U_2}K$. Let $U_i'\Subset U_i$ have the same image $V'$, with $|\partial V'|=0$. For the points $x'\in U_i'$ considered in 8.4, $N_k(x')$ supports $W_k(\Omega_k(t))$ at $W_k(x')$, so it lies in a set that shrinks to the normals of $\overline{V'}$. Different points have different normals. By Proposition \ref{reg}, 8.4 and \eqref{equi}, $\int_{U_1'}K+\int_{U_2'}K\le|N(\overline{V'})|=\int_{U_1'}K$, a contradiction. A branch point would also give such $U_1,U_2$.
+
+The sets $\mathcal C_t$ increase with $t$, and supporting planes and injectivity pass to $\Omega=\bigcup_{t<d}\Omega(t)$. Call $x\ne p_*$ \emph{good} if $y$ is a smooth strictly convex isometric immersion near $x$, oriented by $N$ with $\II>0$. We have shown: \emph{if caps of $W_k$ have depths $\ge d>0$ and extrema converging to $x\ne p_*$, then the limit cap $\Omega$ consists of good points, and $y$ maps it homeomorphically into the boundary of a convex body.}
+
+\textbf{8.7. Producing deep caps.}
+\begin{enumerate}[label=(\roman*)]
+\item By Lemma \ref{nocol} there are a unit vector $e$ and a point where $e\cdot y\ge c_1$. Take $a_k\to e$, $a_k\notin S_-$. Since $|W_k|\le\ell_k$ on $\beta_k$, $a_k\cdot W_k$ has an interior maximum of depth $\ge c_1/2$, at distance $\ge c_1/2$ from $\beta_k$. By 8.6 a limit $q_0$ of these points is good, with $N(q_0)=-e$ and $N(q_0)\cdot y(q_0)<0$.
+\item If $q'$ is good, $a'=N(q')$ and $a'\cdot y(q')<0$, then $a'\cdot y$ has a strict nondegenerate local minimum at $q'$. By uniform convergence $a_k'\cdot W_k$, with $a'_k\to a'$, $a'_k\notin S_-$, has a local minimum near $q'$. Its depth is $-a'\cdot y(q')+o(1)$: it is at least this because $a_k'\cdot W_k\ge-\ell_k$ on $\beta_k$, and not larger, for the following reason. Once the level exceeds $\ell_k$, all of $\beta_k$ lies in one component of the sublevel set. If this were not the component of the minimum, the two would have to merge at a higher level, since $D^k$ is connected. This needs a saddle, and there is none.
+\item If $q'$ is good, then $a'\cdot y(q')\le0$. Otherwise the value of $a'_k\cdot W_k$ at the minimum in (ii) is greater than $\ell_k$ for large $k$. Then the component of $\beta_k$ and the component of the minimum would have to merge at a saddle, as in (ii).
+\item If $a\cdot y(x')>0$, $x'\ne p_*$, then for $a_k\to a$, $a_k\notin S_-$, the component of $\{a_k\cdot W_k>\frac12a\cdot y(x')\}$ containing $x'$ stays away from $\beta_k$. So it is a cap about a maximum of depth $\ge\frac12a\cdot y(x')-\ell_k$. As in Step 5 of Section \ref{sec:non}, $x'$ lies in the limit cap of these maxima.
+\end{enumerate}
+
+\textbf{8.8. End of the proof.} Steps 4, 5 and 6 of the proof of Theorem \ref{nonimm} now apply to $y$. The point $q_0$ is given by (i). Step 4 uses a good $q'$ near $q_0$ with $a'\cdot y(q')<0$ and a compact path in $\{a'\cdot y<0\}$ from $q'$ to $x$. By (ii) and 8.6 all points of the path are good. In Step 5 the upper caps are produced by (iv) together with 8.6, in place of the appeal to Step 3. Let $a=N(q_0)$, $\Omega=\Omega_{q_0}$, $\Pi=a^\perp$ and $\mathcal C$ the closed convex hull of $y(\Omega)$. The map $y:\Omega\to\partial\mathcal C\setminus\Pi$ is onto by the argument in Step 3: its image is open and closed in the connected set $\partial\mathcal C\setminus\Pi$. It remains to replace the paragraph on the position of $0$ in Step 3, which used planar lids.
+
+\emph{Position of $0$.} We show that $0\in\mathcal C$, and that $0$ is not a relative interior point of $\mathcal C\cap\Pi$ if this face is two-dimensional. Suppose that one of these fails. In both cases $0$ is not a limit point of $\partial\mathcal C\setminus\Pi=y(\Omega)$. So $y\ne0$ on $\overline\Omega$, hence $p_*\notin\overline\Omega$, and $\overline\Omega$ is compact in $S\setminus\{p_*\}$. Step 4 applies to every $x\in\partial\Omega$. (If $0\notin\mathcal C$, the two closed sets in it may be disjoint, and Janiszewski's theorem still applies.) So $\partial\Omega$ consists of good points. It is not empty, since otherwise $\Omega$ would be open and closed in $S$, which contradicts $p_*\notin\overline\Omega$.
+
+Suppose that some $x\in\partial\Omega$ is critical for $f=a\cdot y$. Then it is a strict maximum and $\mathcal C\cap\Pi=\{y(x)\}$. Any other point of $\partial\Omega$ is also mapped to $y(x)$. It is not regular, since otherwise $\mathcal C\cap\Pi$ would contain an arc, and it is not a maximum, since $y$ is injective on $\Omega$. So $\partial\Omega=\{x\}$, and $\Omega\cup\{x\}$ is open and closed in $S$, which contradicts $p_*\notin\overline\Omega$.
+
+So all points of $\partial\Omega$ are regular and $f>0$ just outside. By compactness there is a neighbourhood of $\overline\Omega$, at positive distance from $p_*$, with $f\ge2\eta>0$ on its boundary. Then the corresponding caps of $W_k$ do not meet $\beta_k$ below the height of $\{f=\eta\}$, although the values on $\beta_k$ are at most $\ell_k<\eta$. This contradicts (ii). The same argument with $-a$ applies to upper caps.
+
+So $y$ is a smooth immersion of $S\setminus\{p_*\}$ with $\II>0$, and Step 6 gives $\int K\,dA\le4\pi$. This contradicts $\int K\,dA=\frac{15}7\cdot2\pi$. The lower bound in Theorem \ref{C} is proved. The other statements follow from it, from Section \ref{sec:coil} and from \cite{LP}. \qed
+\section{Fixed exact immersions: proof of Theorem \ref{D}}\label{sec:exact}
+Off $\Sigma$ the map $u$ is smooth and locally strictly convex \cite{HV}. Let $N$ be its normal. It is a local diffeomorphism with Jacobian $K>0$. By Theorem \ref{nonimm} we can fix an absolute $s_1>0$ such that $(D_{2s_1},g_*)$ has no $W^{2,2}$ isometric immersion. Let $s<s_1$, and let $\Sigma'$ be the set of points of $\Sigma\cap D_{s_1}$ over which $u$ has no smooth extension. It is relatively closed in $D_{s_1}$ and countable. If it is empty, $u$ is smooth in $D_{s_1}$ and gives a smooth isometric immersion of $\overline{D_{2s_1}}$, a contradiction. Otherwise $\Sigma'$ has an isolated point $x_0$ by Baire's theorem. As $x_0$ lies in the fixed disc $D_{s_1}$, the constants below, which depend on $g_*$ near $x_0$, are absolute. After smooth extension over the other points, $u$ is smooth in a punctured neighbourhood of $x_0$. Suppose the claim fails at $x_0$. Then there are $r_k\to0$ with $\int_{B_{2r_k}\setminus B_{r_k}}|\II|^2<c_0$. We show that $u$ extends smoothly over $x_0$, a contradiction.
+
+\textbf{Step 1: $N$ is almost constant near $x_0$.} Fix $\eta>0$ small. If $c_0$ is small there are $\rho_k\in(r_k,2r_k)$ such that on $\partial B_{\rho_k}$ both $N$ and $Du$ (in normal coordinates at $x_0$) oscillate by at most $\eta$. So $N(\partial B_{\rho_k})$ lies in a spherical cap $C_k$ of radius $\eta$. For $l>k$ let $A_{kl}=B_{\rho_k}\setminus\overline{B_{\rho_l}}$. The degree of $N|_{A_{kl}}$ is constant on the connected set $S^2\setminus(C_k\cup C_l)$. It is the number of preimages, since the Jacobian is positive. Its product with the area of this set is at most $\int_{A_{kl}}K\le C\rho_k^2$. For large $k$ the degree is therefore $0$, and $N(A_{kl})\subset C_k\cup C_l$. As $N(\overline{A_{kl}})$ is connected and meets both caps, they intersect. Letting $l\to\infty$, $N$ stays within $4\eta$ of a fixed vector $a$ on $B\setminus\{x_0\}$, $B=B_{\rho_k}$.
+
+\textbf{Step 2: a graph.} $u$ is Lipschitz and extends continuously to $x_0$; let $u(x_0)=0$. Let $\pi_a$ be the composition of $u$ with the projection to $a^\perp$. By Step 1 it is a local diffeomorphism on $B\setminus\{x_0\}$. On $\partial B$ it is $C^1$ close to a similarity, so it has winding number one there. For $z\ne0$ inside $\pi_a(\partial B)$ and $l$ large, the small curve $\pi_a(\partial B_{\rho_l})$ has winding number $0$ about $z$. So $z$ has exactly one preimage in $B\setminus\{x_0\}$. If $0$ had a preimage $x_1\ne x_0$ in $B$, all $z$ near $0$ would have their only preimage near $x_1$. This contradicts $\pi_a(x)\to0$ as $x\to x_0$. Also $0$ does not lie on $\pi_a(\partial B)$. Suppose $\pi_a(x_1)=0$ with $x_1\in\partial B$. No point of $B\setminus\{x_0\}$ is mapped to the curve $\pi_a(\partial B)$ or outside it, since the degree outside is zero and $\pi_a$ is open. So for $x\to x_0$ the points $z=\pi_a(x)\ne0$ lie inside the curve and tend to $0$. But the image of a one-sided neighbourhood of $x_1$ contains all points inside the curve near $0$, so the only preimage of such a $z$ is near $x_1$, a contradiction. So near $x_0$ the image of $u$ is the graph of a function $f$, continuous on a convex neighbourhood $V$ of $0$ and smooth on $V\setminus\{0\}$, with $|\nabla f|\le C\eta$. The Hessian is definite on the connected set $V\setminus\{0\}$, say $D^2f>0$. Then $f$ is convex on every segment in $V$ that avoids $0$, and by continuity on every segment in $V$.
+
+\textbf{Step 3: no cone.} The graph of $f$ is a convex surface, and its inner metric is $g_*$. In Alexandrov's theory \cite{Al} the curvature of the point $0$, that is, the area of the set of normals of its supporting planes, equals $2\pi$ minus the total angle at this point. The angle is $2\pi$, because $g_*$ is smooth. So $|\partial f(0)|=0$, and the Monge--Amp\`ere measure of $f$ is $\det D^2f\,dx\le\Lambda_0\,dx$. If $\partial f(0)$ contained a segment, we could subtract an affine function and choose coordinates such that $f(0)=0$ and $f\ge\tau|x_1|$, $\tau>0$. As $f$ is strictly convex off $0$, the sets $S_\eps=\{f<\eps\}$ shrink to $0$; let $S_\eps\subset\{|x_2|\le\eta_\eps\}$ with $\eta_\eps\to0$. If $|p_1|\le\frac\tau2$ and $|p_2|\le\eps/(4\eta_\eps)$, then $f-(p_1,p_2)\cdot x\ge\frac\eps4$ on $\partial S_\eps$, so $(p_1,p_2)\in\partial f(S_\eps)$. Hence
+\[\frac{\tau\eps}{2\eta_\eps}\le\Lambda_0|S_\eps|\le4\Lambda_0\frac{\eps\eta_\eps}\tau ,\]
+that is $\eta_\eps^2\ge\tau^2/(8\Lambda_0)$, a contradiction. So $f$ is $C^1$. A convex surface whose inner metric is smooth with $K>0$ is smooth \cite{Pog}. So $u$ is an isometry from a smooth metric onto a smooth surface, and it is smooth at $x_0$. This proves the first part of Theorem \ref{D}.
+
+If $\Sigma$ is finite, sum the bound over the dyadic annuli between $h$ and $\rho_0$ around $x_0$. These are $\ge c\log\frac1h$ annuli for $h<h_0(u)$, and for small $\rho_0$ they contain no other point of $\Sigma$. \qed
+
+\begin{remark}
+(a) The argument is local. For a smooth metric with $K>0$, an isolated singularity of an isometric immersion is removable or has energy $\ge c_0$ in every small annulus. For flat metrics this is false. An example is $u=r\gamma(\theta)$, where $\gamma$ is a closed curve of length $2\pi$ on the unit sphere, parametrised by arc length and close to a great circle but different from it. That a singularity with total angle $2\pi$ that is locally a convex graph is removable is known in substance; compare \cite{GJM,GHM}.
+
+(b) If $\Sigma$ is closed with $\mathcal H^1(\Sigma)=0$, then $D_s\setminus\Sigma$ is connected and $u$ is of one type there. So convex and concave parts of an exact immersion can coexist only if $\mathcal H^1(\Sigma)>0$.
+\end{remark}
+
+\section{What is open for $g_*$}\label{sec:open}
+\emph{The lower bound.} The exponent $p$ in Theorem \ref{C} is absolute but very small. A model computation suggests that the present method cannot give more than $p=\frac12$. The function $f=x\log|x|-x-x\log\cos y$ has $\det D^2f=1$ off the line $x=0$ and is convex on one side and concave on the other. Smoothed in the strip $|x|<\delta$, it changes type at energy of order $1/\delta$ with an error of order $\delta$ in the curvature. This is an example for graphs only. Its gradient is not bounded as $\delta\to0$, so it does not satisfy the hypotheses of Proposition \ref{Q}, and we have not turned it into a proof that the exponent is optimal. If it is typical, the best form of Proposition \ref{Q} is $C(\kappa)B\ge\delta^{-1}$, and with $\delta\sim B/\log\frac1h$ this would give $B\ge c(\log\frac1h)^{1/2}$.
+
+\emph{The upper bound.} By Theorem \ref{D} a competitor with energy below $h^2\log\frac1h$ cannot be a fixed exact immersion with finitely many singular points. It could change type along a strip of width $\eta\to0$, if the energy per dyadic scale in the strip tends to zero with $\eta$. One natural candidate is a packing of the strip by concave polygons, that is, regions whose sides bulge inwards, with $f$ of one type in each polygon and $\nabla f$ constant along each side. It does not exist in the small slope model:
+\begin{lemma}\label{side}
+Let $\operatorname{Det}D^2f:=-\frac12\cc(\nabla f\otimes\nabla f)$ and let $f\in W^{1,2}_{loc}$ satisfy $\operatorname{Det}D^2f=1$ near a point of a strictly curved $C^2$ arc $\Gamma$. Let $T$ be the side towards which $\Gamma$ bulges, so that the other side $D$ is locally convex. Suppose that $f$ is smooth with definite Hessian in $T$ and that $\nabla f$ tends to a constant at $\Gamma$ from $T$. This is impossible, whatever $f$ is in $D$.
+\end{lemma}
+\begin{proof}
+Replacing $f$ by $-f$ we may assume $D^2f>0$ in $T$. Subtract an affine function, so that $f=0$ on $\Gamma$ and $\nabla f\to0$ at $\Gamma$ from $T$. Write $f=f_T+f_D$, the restrictions to $T$ and $D$ extended by zero. Both are in $W^{1,2}$, since $f=0$ on $\Gamma$. At almost every point one of their gradients vanishes, so $\operatorname{Det}D^2f=\operatorname{Det}D^2f_T+\operatorname{Det}D^2f_D$. The function $f_T$ is $C^1$ with $\nabla f_T=0$ on $\Gamma$ and in $D$. As $D$ is locally convex, a short segment meets $D$ in an interval, so the derivative of $f_T$ along it is nondecreasing. So $f_T$ is convex. Its Monge--Amp\`ere measure does not charge $\Gamma$, because $\partial f_T(\Gamma)=\{0\}$. Hence $\operatorname{Det}D^2f_T=\mathbf 1_T$ and $\operatorname{Det}D^2f_D=\mathbf 1_D$. A short chord $\sigma$ cuts a piece $S_1$ off $D$. Let $l$ be the signed distance to the line of $\sigma$, positive in $S_1$. Test with $l_+$, mollified and cut off outside the support of $f_D$. Since $D^2l_+=n\otimes n\,ds$ on the line,
+\[
+0<\int_{S_1}l\,dx=-\tfrac12\int\cof D^2l_+:\nabla f_D\otimes\nabla f_D=-\tfrac12\int_\sigma(\partial_\tau f)^2ds\le0 .
+\]
+After mollification every term on the right is $\le0$, so no trace of $\nabla f$ on $\sigma$ is needed.
+\end{proof}
+The lemma does not exclude regions along whose sides $\nabla f$ varies, or structures without any open region of constant type. The question that remains is one of critical regularity.
+
+\smallskip
+\noindent\textbf{Question.} \emph{Let $\operatorname{Det}D^2f=1$ in a disc and let the mollifications $f_\eps$ satisfy $\int|D^2f_\eps|^2-\int|D^2f_{2\eps}|^2\le c$ for all dyadic $\eps$. If $c$ is small, must $f$ be locally convex or concave?}
+
+\smallskip
+For $f\in C^{1,\alpha}$ with $\alpha>\frac23$ results of this kind are due to Borisov and to Conti, De Lellis and Sz\'ekelyhidi (see \cite{CDS}) and, for nonnegative distributional curvature, to Pakzad \cite{Pak}. The class above lies at the borderline, and neither these results nor convex integration apply to it as far as we know. We could not answer the question.
+
+\section{Verification}\label{sec:ver}
+There is no formal (computer-checked) proof of any statement of this paper. The following floating-point experiments are not part of the proofs.
+
+\emph{Condition} (F). For $\gamma=1+0.3\sin(3x+2y)+0.2xy$ on $[0,1]\times[-\frac12,\frac12]$, whose Gauss curvature lies between about $-3.0$ and $2.2$, the surface of Section \ref{sec:coil} was built and its metric was measured by differentiating it. \emph{Condition} (P). For $F=r(1+r^2q)$, $q=-0.35+0.2x-0.15xy$, on the unit disc, the residuals of the equations \eqref{evF} were computed. \emph{Folded coil.} For $\lambda=\exp(0.3\sin(2x+y)+0.2xy-0.25(x^2+y^2))$ the surface of Section \ref{sec:zig} was built before rounding the creases, and its metric error was measured. The largest errors are as follows.
+\begin{center}\small
+\begin{tabular}{r|cccc|cccc}
+\toprule
+&\multicolumn{4}{c|}{(F), after 1--4 steps}&\multicolumn{4}{c}{(P), after 1--4 steps}\\
+$K$&1&2&3&4&1&2&3&4\\\midrule
+8&5.5e-3&5.3e-4&1.1e-4&5.2e-6&2.8e-2&5.1e-4&7.8e-5&2.1e-6\\
+16&1.7e-3&4.0e-5&7.3e-6&1.2e-7&1.4e-2&6.4e-5&9.9e-6&6.6e-8\\
+32&4.2e-4&2.3e-6&4.4e-7&1.5e-9&7.0e-3&8.0e-6&1.2e-6&2.1e-9\\\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{r|ccc}
+\toprule
+&\multicolumn{3}{c}{folded coil, after 2--4 steps}\\
+$K$&2&3&4\\\midrule
+8&4.9e-5&3.9e-7&1.1e-8\\
+16&2.3e-6&6.4e-9&3.5e-10\\
+24&5.4e-7&6.5e-10&3.3e-10\\\bottomrule
+\end{tabular}
+\end{center}
+Values near $3\cdot10^{-10}$ are at the rounding level of the numerical differentiation. A second set of programs integrated the three-dimensional energy. Under (F), $E/(h^2K^2)$ is constant for $h=10^{-3},\dots,10^{-6}$ once enough steps are made. Under (P) it grows linearly in $\log\frac1h$. For the folded coil with rounded creases, $E/h^{3/2}$ is $48.64$ for $K=4$ and $289.6$ for $K=8$ at every $h=10^{-5},\dots,10^{-8}$. For a second metric, with curvature of both signs, it lies between $419.6$ and $430.0$ for $K=8$, while $K=4$ is too small for the construction. Experiments on the cost of a change of type did not converge under grid refinement, and we draw no conclusion from them.
+
+\section*{Human and AI contributions}
+The author set the overall route of the work. The author chose the problem and decided, after each partial result, whether the work should go on and in which direction. The author also asked for the stress tests of the paper by other AI systems, including tests with deliberately altered statements, and chose the tools, the form and the number of rounds of these tests. The mathematics was found by AI systems. Claude Opus 5.6 (Anthropic) found the constructions and proofs, wrote the programs, searched the literature and drafted the manuscript. Several Claude sessions were involved. The main session wrote the proofs. The identity of Lemma \ref{CR} and the propagation argument of Section \ref{sec:Q}, Lemma \ref{side}, and the extension of Theorem \ref{D} from finite to countable sets were found in separate review sessions. Earlier work by Codex (OpenAI) on metrics of low regularity started the project; none of it is used here.
+
+The working notes on which this paper is based were reviewed in separate Claude sessions. These reviews found gaps in earlier versions, among them in the final step of the lower bound (now Section \ref{sec:end}), in the choice of the block in Section \ref{sec:Q}, and in Step 3 of Section \ref{sec:exact}. They also found that non-immersible discs were already known \cite{GR}. The gaps were repaired. A further Claude session, which had not taken part in the work, read the whole first draft of this paper, including the proof of Lemma \ref{created}, which was written for it. It found no error that affects a theorem, but asked for five small additions and corrected the description of related work. An anonymised second draft was then tested by another AI system, GPT-6.3 Astra Light (OpenAI), used through Codex, which recomputed the steps section by section without access to the cited literature. It found no counterexample to a theorem, but it found gaps in several proofs, among them in Lemma \ref{cross}, in the use of good lines in Section \ref{sec:Q}, in the replacement in small discs in Section \ref{sec:low1}, and in the proof that the limit caps are complete in Sections \ref{sec:non} and \ref{sec:end}. Claude checked these points and repaired them. Another Claude session then rechecked the repairs, found no error in them, and asked for a few further explanations, which were added. The anonymised fourth draft was tested by Gemini Neon (Google). It found no error that affects a theorem. It asked for more detail at a few places in Sections \ref{sec:non}, \ref{sec:low1}, \ref{sec:types} and \ref{sec:Q} and corrected a remark in Section \ref{sec:exact}. Claude checked these points and made the changes. Before release, Claude repeated the literature search and added the references \cite{ZMS,LuoW}. No human expert has reviewed the proofs. The author has not yet read the paper and has not checked the proofs. The paper has not been peer reviewed. The author takes responsibility for the content.
+
+\begin{thebibliography}{99}\small
+\bibitem{Al} A. D. Alexandrov, \emph{Selected Works, Part II: Intrinsic Geometry of Convex Surfaces}, edited by S. S. Kutateladze, Chapman \& Hall/CRC, 2006.
+\bibitem{AIM} K. Astala, T. Iwaniec, G. Martin, \emph{Elliptic Partial Differential Equations and Quasiconformal Mappings in the Plane}, Princeton University Press, 2009. \href{https://doi.org/10.1515/9781400830114}{doi:10.1515/9781400830114}.
+\bibitem{BJ} J. M. Ball, R. D. James, Incompatible sets of gradients and metastability, \emph{Arch. Ration. Mech. Anal.} 218 (2015), 1363--1416. \href{https://doi.org/10.1007/s00205-015-0883-9}{doi:10.1007/s00205-015-0883-9}.
+\bibitem{BK} P. Bella, R. V. Kohn, Metric-induced wrinkling of a thin elastic sheet, \emph{J. Nonlinear Sci.} 24 (2014), 1147--1176. \href{https://doi.org/10.1007/s00332-014-9214-9}{doi:10.1007/s00332-014-9214-9}.
+\bibitem{BKN} J. Brandman, R. V. Kohn, H.-M. Nguyen, Energy scaling laws for conically constrained thin elastic sheets, \emph{J. Elasticity} 113 (2013), 251--264. \href{https://doi.org/10.1007/s10659-012-9420-3}{doi:10.1007/s10659-012-9420-3}.
+\bibitem{CHI} W. Cao, J. Hirsch, D. Inauen, A Nash--Kuiper theorem for isometric immersions beyond Borisov's exponent, preprint (2025), \href{https://arxiv.org/abs/2503.13867}{arXiv:2503.13867}.
+\bibitem{CD1} S. Conti, P. Dondl, A logarithmic lower bound for clamped conical sheets, preprint (2026), \href{https://arxiv.org/abs/2612.00263}{arXiv:2612.00263}.
+\bibitem{CD2} S. Conti, P. Dondl, Logarithmic lower bounds for confined thin elastic sheets, preprint (2026), \href{https://arxiv.org/abs/2612.37296}{arXiv:2612.37296}.
+\bibitem{CDS} S. Conti, C. De Lellis, L. Sz\'ekelyhidi, $h$-principle and rigidity for $C^{1,\alpha}$ isometric embeddings, in: \emph{Nonlinear Partial Differential Equations: The Abel Symposium 2010}, Abel Symposia 7, Springer, 2012, 83--116. \href{https://doi.org/10.1007/978-3-642-25361-4_5}{doi:10.1007/978-3-642-25361-4\_5}.
+\bibitem{CM} S. Conti, F. Maggi, Confining thin elastic sheets and folding paper, \emph{Arch. Ration. Mech. Anal.} 187 (2008), 1--48. \href{https://doi.org/10.1007/s00205-007-0076-2}{doi:10.1007/s00205-007-0076-2}.
+\bibitem{DGT} G. De Philippis, A. Guerra, R. Tione, Unique continuation for differential inclusions, \emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire} 43 (2026), 127--154 (online 2024). \href{https://doi.org/10.4171/aihpc/146}{doi:10.4171/aihpc/146}.
+\bibitem{ESK} E. Efrati, E. Sharon, R. Kupferman, Elastic theory of unconstrained non-Euclidean plates, \emph{J. Mech. Phys. Solids} 57 (2009), 762--775. \href{https://doi.org/10.1016/j.jmps.2008.12.004}{doi:10.1016/j.jmps.2008.12.004}.
+\bibitem{FJM} G. Friesecke, R. D. James, S. M\"uller, A theorem on geometric rigidity and the derivation of nonlinear plate theory from three-dimensional elasticity, \emph{Comm. Pure Appl. Math.} 55 (2002), 1461--1506. \href{https://doi.org/10.1002/cpa.10048}{doi:10.1002/cpa.10048}.
+\bibitem{GHM} J. A. G\'alvez, L. Hauswirth, P. Mira, Surfaces of constant curvature in $\R^3$ with isolated singularities, \emph{Adv. Math.} 241 (2013), 103--126. \href{https://doi.org/10.1016/j.aim.2012.11.019}{doi:10.1016/j.aim.2012.11.019}.
+\bibitem{GJM} J. A. G\'alvez, A. Jim\'enez, P. Mira, A classification of isolated singularities of elliptic Monge--Amp\`ere equations in dimension two, preprint (2012), \href{https://arxiv.org/abs/1210.5362}{arXiv:1210.5362}.
+\bibitem{GR} M. L. Gromov, V. A. Rokhlin, Embeddings and immersions in Riemannian geometry, \emph{Russian Math. Surveys} 25:5 (1970), 1--57. \href{https://doi.org/10.1070/RM1970v025n05ABEH003801}{doi:10.1070/RM1970v025n05ABEH003801}.
+\bibitem{HV} P. Hornung, I. Vel\v ci\'c, Regularity of intrinsically convex $W^{2,2}$ surfaces and a derivation of a homogenized bending theory of convex shells, \emph{J. Math. Pures Appl.} 115 (2018), 1--23. \href{https://doi.org/10.1016/j.matpur.2018.04.008}{doi:10.1016/j.matpur.2018.04.008}.
+\bibitem{IS} T. Iwaniec, C. Sbordone, Quasiharmonic fields, \emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire} 18 (2001), 519--572. \href{https://doi.org/10.1016/S0294-1449(00)00058-5}{doi:10.1016/S0294-1449(00)00058-5}.
+\bibitem{Je} R. L. Jerrard, Lower bounds for generalized Ginzburg--Landau functionals, \emph{SIAM J. Math. Anal.} 30 (1999), 721--746. \href{https://doi.org/10.1137/S0036141097300581}{doi:10.1137/S0036141097300581}.
+\bibitem{KES} Y. Klein, E. Efrati, E. Sharon, Shaping of elastic sheets by prescription of non-Euclidean metrics, \emph{Science} 315 (2007), 1116--1120. \href{https://doi.org/10.1126/science.1135994}{doi:10.1126/science.1135994}.
+\bibitem{KMP} R. Kupferman, C. Maor, D. Padilla-Garza, Energy scaling laws for thin elastic sheets with topological defects, preprint (2026), \href{https://arxiv.org/abs/2608.23134}{arXiv:2608.23134}.
+\bibitem{KMP2} R. Kupferman, C. Maor, D. Padilla-Garza, The Willmore energy and curvature concentration, preprint (2025), \href{https://arxiv.org/abs/2511.18982}{arXiv:2511.18982}.
+\bibitem{LL} M. Lewicka, H. Li, Flexibility of the isometric immersion system in arbitrary dimension and codimension and the energy scaling of prestrained thin films, preprint (2026), \href{https://arxiv.org/abs/2607.15838}{arXiv:2607.15838}.
+\bibitem{LMP} M. Lewicka, L. Mahadevan, M. R. Pakzad, The Monge--Amp\`ere constraint: matching of isometries, density and regularity, and elastic theories of shallow shells, \emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire} 34 (2017), 45--67. \href{https://doi.org/10.1016/j.anihpc.2015.08.005}{doi:10.1016/j.anihpc.2015.08.005}.
+\bibitem{LP} M. Lewicka, M. R. Pakzad, Scaling laws for non-Euclidean plates and the $W^{2,2}$ isometric immersions of Riemannian metrics, \emph{ESAIM Control Optim. Calc. Var.} 17 (2011), 1158--1173. \href{https://doi.org/10.1051/cocv/2010039}{doi:10.1051/cocv/2010039}.
+\bibitem{LW} X. Lu, X. Wang, Sharp unique continuation for the Monge--Amp\`ere equation, preprint (2026), \href{https://arxiv.org/abs/2611.30834}{arXiv:2611.30834}.
+\bibitem{Me} N. G. Meyers, An $L^p$-estimate for the gradient of solutions of second order elliptic divergence equations, \emph{Ann. Scuola Norm. Sup. Pisa} (3) 17 (1963), 189--206. \url{https://www.numdam.org/item/ASNSP_1963_3_17_3_189_0/}.
+\bibitem{MO} S. M\"uller, H. Olbermann, Conical singularities in thin elastic sheets, \emph{Calc. Var. Partial Differential Equations} 49 (2014), 1177--1186. \href{https://doi.org/10.1007/s00526-013-0616-6}{doi:10.1007/s00526-013-0616-6}.
+\bibitem{Olb} H. Olbermann, Energy scaling law for a single disclination in a thin elastic sheet, \emph{Arch. Ration. Mech. Anal.} 224 (2017), 985--1019. \href{https://doi.org/10.1007/s00205-017-1093-4}{doi:10.1007/s00205-017-1093-4}.
+\bibitem{Pak} M. R. Pakzad, Convexity of weakly regular surfaces of distributional nonnegative intrinsic curvature, \emph{J. Funct. Anal.} 287 (2024), 110616. \href{https://doi.org/10.1016/j.jfa.2024.110616}{doi:10.1016/j.jfa.2024.110616}.
+\bibitem{Pog} A. V. Pogorelov, \emph{Extrinsic Geometry of Convex Surfaces}, Translations of Mathematical Monographs 35, American Mathematical Society, 1973. \href{https://doi.org/10.1090/mmono/035}{doi:10.1090/mmono/035}.
+\bibitem{Sa} \'E. Sandier, Lower bounds for the energy of unit vector fields and applications, \emph{J. Funct. Anal.} 152 (1998), 379--403. \href{https://doi.org/10.1006/jfan.1997.3170}{doi:10.1006/jfan.1997.3170}.
+\bibitem{S47} S. Song, An upper bound $h^{2-\eps}$ for the energy of a crumpled elastic sheet, Zenodo (2026). \href{https://doi.org/10.5281/zenodo.25799122}{doi:10.5281/zenodo.25799122}.
+\bibitem{vH} J. van Heijenoort, On locally convex manifolds, \emph{Comm. Pure Appl. Math.} 5 (1952), 223--242. \href{https://doi.org/10.1002/cpa.3160050302}{doi:10.1002/cpa.3160050302}.
+\bibitem{Wei} Z. Wei, Classification of isometric immersions of spherical and HCMU footballs into $\mathbb E^3$, preprint (2026), \href{https://arxiv.org/abs/2610.25232}{arXiv:2610.25232}.
+\bibitem{LuoW} Y. Luo, Q. Wang, A smooth metric without local $C^2$ isometric immersions in $\mathbb R^3$, preprint (2026), \href{https://arxiv.org/abs/2612.41924}{arXiv:2612.41924}.
+\bibitem{ZMS} Y. Zhang, M. Moshe, E. Sharon, Isometric incompatibility in growing elastic sheets, \emph{Phys. Rev. Lett.} (2026). \href{https://doi.org/10.1103/bczk-bfy5}{doi:10.1103/bczk-bfy5}, \href{https://arxiv.org/abs/2603.21112}{arXiv:2603.21112}.
+\end{thebibliography}
+\end{document}
