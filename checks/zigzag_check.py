@@ -18,7 +18,8 @@ def full(K,f,iters,m=8,N=22,ny=200):
     def integ(A):
         inc=lam*np.einsum('q,sqy->sy',gw,A);base=np.vstack([0*inc[:1],np.cumsum(inc,0)[:-1]])
         return base[:,None,:]+lam*np.einsum('pq,sqy->spy',IV,A)
-    zx=np.zeros_like(Lv);z=zx.copy();ph=zx.copy()
+    zx=s*Lv;ph=np.zeros_like(Lv)          # start of Lemma 3.1: z_x=sigma*lambda, phi=0
+    z=integ(zx)
     def aux(z,zx,ph):
         zy=dy(z);Lt=np.sqrt(Lv**2-zy**2);P=-zx*zy/Lt;Ltx=(Lv*Lx-zy*dy(zx))/Lt
         return Lt,P,(dy(P)-Ltx)/(K+dy(ph))
@@ -38,7 +39,7 @@ def full(K,f,iters,m=8,N=22,ny=200):
     L2=(Lf(XX,y2[None,None,:]))**2
     return [abs(abs(wx)**2+Zx**2-L2).max(),abs((wx*wy.conj()).real+Zx*Zy).max(),abs(abs(wy)**2+Zy**2-L2).max()]
 for K in (8,16,24):
-    print('K',K,'(E,F,G errors) for 2,3,4 iterations:',[['%.1e'%v for v in full(K,f,it)] for it in (2,3,4)])
+    print('K',K,'(E,F,G errors) for 1,2,3,4 iterations:',[['%.1e'%v for v in full(K,f,it)] for it in (1,2,3,4)])
 t=np.linspace(-1,1,40001);trap=lambda v:np.sum((v[1:]+v[:-1])/2)*(t[1]-t[0])
 S=lambda u:np.where(u<=0,0,np.where(u>=1,1,u**3*(10-15*u+6*u*u)))
 bump=lambda c,r:np.where(abs(t-c)<r,(1-((t-c)/r)**2)**3,0)

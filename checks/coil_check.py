@@ -17,8 +17,8 @@ def fermi(K,iters,Nx=30,ny=160,N=26):
         L,P,Q=aux();R=(d(Q)+P*(K+d(p)))/L;zx=np.sqrt(1-P*P-Q*Q);z=antider(Dx,zx,k0);p=antider(Dx,R,k0)
     L,P,Q=aux();cv=np.polynomial.chebyshev.chebvander
     T=cv(y*2,N)@np.linalg.inv(cv(yc*2,N));up=lambda A:A@T.T
-    e=np.exp(1j*(K*y+up(p)));W=antider(Dy,(up(L)*e).T,m).T
-    W=W+antider(Dx,((up(P)+1j*up(Q))*e)[:,m:m+1],k0);U=np.stack([W.real,W.imag,up(z)])
+    e=np.exp(1j*(K*y+up(p)));W=antider(Dx,(up(P)+1j*up(Q))*e,k0)          # the map w of Section 2
+    W=W+antider(Dy,(up(L)*e)[k0:k0+1].T,m).T;U=np.stack([W.real,W.imag,up(z)])
     dx=lambda A:np.einsum('ij,ajk->aik',Dx,A);Ux=dx(U);Uy=U@Dy.T
     err=max(abs((Ux*Ux).sum(0)-1).max(),abs((Ux*Uy).sum(0)).max(),abs((Uy*Uy).sum(0)-G*G).max())
     H=max(np.sqrt((B**2).sum(0)).max() for B in (dx(Ux),Uy@Dy.T,Ux@Dy.T))
@@ -34,8 +34,8 @@ def polar(K,iters,Nr=30,M=32):
         s=dv(d(z));l=np.sqrt(a*a-s*s);P=-zx*s/l;return l,P,(d(P)-(l+r_*(Dr@l)))/(K+d(p))
     for _ in range(iters):
         l,P,Q=aux();S=dv(d(Q)+P*(K+d(p)))/l;zx=np.sqrt(1-P*P-Q*Q);z=antider(Dr,zx,k0);p=antider(Dr,S,k0)
-    l,P,Q=aux()
-    return max(abs(zx**2+P*P+Q*Q-1).max(),abs(r_*l*(Dr@p)-d(Q)-P*(K+d(p))).max())
+    l,P,Q=aux();S=dv(d(Q)+P*(K+d(p)))/l            # right side of (2.3), smooth at r=0
+    return max(abs(zx-np.sqrt(1-P*P-Q*Q)).max(),abs(Dr@p-S).max())
 if __name__=='__main__':
     for K in (8,16,32):
         v=fermi(K,4);print('F K',K,['%.1e'%fermi(K,i)[0] for i in (1,2,3,4)],'max|D2u|/K %.2f'%(v[1]/K),'curv %.1f %.1f'%v[2:])

@@ -30,3 +30,9 @@
 
 ## 23:40 to 23:55: Release version
 - Programs of Section 11 run again; the numbers agree with the paper. Literature search repeated: no paper with the same results found; two references added. Statement on AI use updated. The theorems and proofs are those of the fifth draft.
+
+## 31 December 2026, from 05:08: Corrections for version 1.0.1
+- Claude reviewed an anonymised copy of the second draft once more in separate sessions. No error affecting a theorem was found.
+- Errors in version 1.0.0 (Section 11, not part of the proofs): the program for condition (F) integrated in another order than Section 2; the numbers for condition (P) were residuals multiplied by a weight; the program for the folded coil started from z = 0 instead of the starting point of Lemma 3.1, so its step numbers did not match the text. `checks/coil_check.py` and `checks/zigzag_check.py` were corrected and all three tables replaced. The new numbers are smaller for (F) and for the folded coil, and up to twice as large for (P).
+- The statement h² ≪ m_h for other discs without immersion (Section 1.2) now refers to the compactness theorem of Lewicka and Pakzad along sequences. Missing explanations were added in several proofs, among them Lemma 3.3 and Sections 5, 7 and 8. The theorems are unchanged.
+- The changes were checked in a separate Claude session, which recomputed the three tables with its own programs. No error found; three wordings were made more precise.
